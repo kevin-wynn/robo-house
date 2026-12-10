@@ -2,7 +2,7 @@
 import About from "../components/About.astro";
 import Nav from "../components/Nav.astro";
 import Rides from "../components/Rides.astro";
-import WorkItem from "../components/WorkItem.astro";
+import ProjectShowcase from "../components/ProjectShowcase.astro";
 import Base from "../layouts/Base.astro";
 
 // Aivars Vilks, Unsplash (ozO1rAc0eho).
@@ -15,51 +15,90 @@ const forestSrcset = [640, 960, 1440, 1920, 2560]
 const projects = [
   {
     title: "Blackwell",
+    status: "In development",
+    photo: "photo-1743485753877-73c72f558cf0",
+    credit: "https://unsplash.com/photos/vintage-radio-equipment-sits-on-a-desk-MGnisVV4fbY",
+    position: "center 53%",
     description: "A local home control system I’m building for my touchscreen, radios, and smart devices.",
   },
   {
     link: "https://platewaco.com",
     title: "Plate Waco",
+    photo: "photo-1543352632-5a4b24e4d2a6",
+    credit: "https://unsplash.com/photos/meal-prep-containers-with-healthy-food-lMcRyBx4G50",
+    position: "center 55%",
+    action: "Visit Plate Waco",
     description: "Weekly family meals made and delivered in the Waco area.",
   },
   {
     link: "http://wynnnaturalmuseum.com/",
     title: "Wynn Natural Museum",
+    photo: "photo-1730454978813-7064ddca416d",
+    credit: "https://unsplash.com/photos/a-close-up-of-a-shell-with-a-spiral-design-NzXFLzFwCzk",
+    position: "center 52%",
+    action: "Visit the museum site",
     description: "A home collection of natural history specimens and the things I find in the field.",
     status: "Coming soon",
   },
   {
     link: "https://wynnpublishers.com",
     title: "Wynn Publishers",
+    photo: "photo-1560091549-c6c2e6fdce59",
+    credit: "https://unsplash.com/photos/typewriter-with-paper-displaying-write-something-text-BTQqjShopxw",
+    position: "center 52%",
+    action: "Visit Wynn Publishers",
     description: "An independent publishing project for books, zines, and other printed work.",
   },
   {
     link: "https://gracklemag.com",
     title: "Grackle",
+    photo: "photo-1552879426-64db141e378e",
+    credit: "https://unsplash.com/photos/stacks-of-books-and-magazines-ZIeiGUDeKWk",
+    position: "center 52%",
+    action: "Visit Grackle",
     description: "An independent magazine about food, music, art, and the people behind them in Waco.",
   },
   {
     link: "https://badcatch.com",
     title: "Bad Catch",
+    photo: "photo-1587355760421-b9de3226a046",
+    credit: "https://unsplash.com/photos/man-designing-wireframes-at-desk-with-laptop-pqzRfBhd9r0",
+    position: "center 52%",
+    action: "Visit Bad Catch",
     description: "My web agency.",
   },
   {
     link: "https://cadiv.cc",
     title: "Cadiv",
+    photo: "photo-1792156777087-c22602589f4b",
+    credit: "https://unsplash.com/photos/cyclists-riding-on-rural-road-G4zKRSLaiuA",
+    position: "center 53%",
+    action: "Visit Cadiv",
     description: "A self-hosted tool for tracking rides and training.",
   },
   {
     link: "https://lisq.io",
     title: "Lisq",
+    photo: "photo-1768055104910-8c8d213835fb",
+    credit: "https://unsplash.com/photos/hand-writing-a-checklist-in-a-notebook-TB7aNN4blTQ",
+    position: "center 50%",
+    action: "Visit Lisq",
     description: "A self-hosted app for keeping lists.",
   },
   {
     link: "https://loggy.dev",
     title: "Loggy",
+    photo: "photo-1564457461758-8ff96e439e83",
+    credit: "https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4",
+    position: "center 52%",
+    action: "Visit Loggy",
     description: "A past project for bringing logs, metrics, traces, feature flags, and alerts together.",
   },
   {
     title: "Ashfront",
+    photo: "photo-1773525912465-47cf1050dd47",
+    credit: "https://unsplash.com/photos/t-shirts-hanging-on-a-rack-in-a-store-wWCVJ4dTZpg",
+    position: "center 47%",
     description: "My former print-on-demand clothing project.",
     status: "Retired",
   },
@@ -103,9 +142,7 @@ const projects = [
       <div class="section-heading">
         <h2 id="work-title">Selected projects</h2>
       </div>
-      <ul class="project-list">
-        {projects.map((project) => <WorkItem {...project} />)}
-      </ul>
+      <ProjectShowcase projects={projects} />
     </section>
 
     <About />

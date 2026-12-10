@@ -25,6 +25,20 @@ if (!creds.accessToken && !hasRefresh) {
   }
 }
 const basemap = ride?.basemap;
+let outlineViewBox = ride?.viewBox;
+if (ride && !basemap) {
+  const points = [...ride.pathD.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)];
+  if (points.length) {
+    const xs = points.map((point) => Number(point[1]));
+    const ys = points.map((point) => Number(point[2]));
+    const left = Math.min(...xs);
+    const top = Math.min(...ys);
+    const width = Math.max(...xs) - left;
+    const height = Math.max(...ys) - top;
+    const margin = Math.max(width, height, 10) * 0.09;
+    outlineViewBox = `${left - margin} ${top - margin} ${width + 2 * margin} ${height + 2 * margin}`;
+  }
+}
 ---
 
 <section id="rides" class="section shell" aria-labelledby="rides-title">
@@ -55,7 +69,7 @@ const basemap = ride?.basemap;
           <>
             <svg
               class="ride-outline"
-              viewBox={ride.viewBox}
+              viewBox={outlineViewBox}
               preserveAspectRatio="xMidYMid meet"
               role="img"
               aria-label={`Route outline for ${ride.name}`}
@@ -78,7 +92,6 @@ const basemap = ride?.basemap;
                 />
               )}
             </svg>
-            <p class="ride-map-note">Only the route outline is available for this ride.</p>
           </>
         )}
       </figure>

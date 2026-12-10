@@ -1,0 +1,148 @@
+---
+interface Project {
+  title: string;
+  description: string;
+  photo: string;
+  credit: string;
+  position: string;
+  link?: string;
+  action?: string;
+  status?: string;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const imageUrl = (photo: string, width: number) =>
+  `https://images.unsplash.com/${photo}?auto=format&fit=max&w=${width}&q=76`;
+---
+
+<div class="project-showcase" data-showcase>
+  <ul class="project-slides" aria-label="Selected project details" data-slides>
+    {projects.map((project, index) => (
+      <li class="project-slide" data-slide id={`project-${index + 1}`}>
+        <img
+          class="project-photo"
+          src={imageUrl(project.photo, 1280)}
+          srcset={`${imageUrl(project.photo, 720)} 720w, ${imageUrl(project.photo, 1280)} 1280w, ${imageUrl(project.photo, 1800)} 1800w`}
+          sizes="(min-width: 1280px) 1168px, 94vw"
+          style={{ "object-position": project.position }}
+          alt=""
+          loading="lazy"
+        />
+        <div class="project-content">
+          {project.status && <p class="project-status">{project.status}</p>}
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          {project.link && (
+            <a class="project-cta" href={project.link} target="_blank" rel="noopener noreferrer">
+              {project.action} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        <a class="project-credit" href={project.credit} aria-label={`Photo credit for ${project.title}`}>
+          Photo credit
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="project-controls" data-controls hidden>
+    <div class="project-navigation" aria-label="Project slideshow controls">
+      <button type="button" data-prev aria-label="Previous project">←</button>
+      <button type="button" data-next aria-label="Next project">→</button>
+      <button type="button" data-play aria-label="Pause slideshow">Pause</button>
+      <span class="project-count" data-count aria-hidden="true"></span>
+    </div>
+    <div class="project-picker" role="group" aria-label="Choose a project">
+      {projects.map((project, index) => (
+        <button type="button" data-pick aria-controls={`project-${index + 1}`}>{project.title}</button>
+      ))}
+    </div>
+    <p class="sr-only" role="status" data-announcement></p>
+  </div>
+</div>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const showcase of document.querySelectorAll<HTMLElement>("[data-showcase]")) {
+    const slides = Array.from(showcase.querySelectorAll<HTMLElement>("[data-slide]"));
+    const picks = Array.from(showcase.querySelectorAll<HTMLButtonElement>("[data-pick]"));
+    const stage = showcase.querySelector<HTMLElement>("[data-slides]")!;
+    const controls = showcase.querySelector<HTMLElement>("[data-controls]")!;
+    const play = showcase.querySelector<HTMLButtonElement>("[data-play]")!;
+    const count = showcase.querySelector<HTMLElement>("[data-count]")!;
+    const announcement = showcase.querySelector<HTMLElement>("[data-announcement]")!;
+    let index = 0;
+    let paused = reducedMotion.matches;
+    let inView = false;
+    let pointerInside = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function show(next: number, announce = false) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.toggleAttribute("data-active", active);
+        slide.toggleAttribute("inert", !active);
+        slide.setAttribute("aria-hidden", String(!active));
+        picks[i].setAttribute("aria-pressed", String(active));
+      });
+      count.textContent = `${index + 1} / ${slides.length}`;
+      if (announce) announcement.textContent = `Showing ${picks[index].textContent?.trim()}`;
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || !inView || pointerInside || document.hidden || stage.contains(document.activeElement)) return;
+      timer = setTimeout(() => {
+        show(index + 1);
+        schedule();
+      }, 6500);
+    }
+
+    function setPaused(value: boolean) {
+      paused = value;
+      play.textContent = value ? "Play" : "Pause";
+      play.setAttribute("aria-label", value ? "Play slideshow" : "Pause slideshow");
+      schedule();
+    }
+
+    function choose(next: number) {
+      setPaused(true);
+      show(next, true);
+    }
+
+    showcase.querySelector("[data-prev]")?.addEventListener("click", () => choose(index - 1));
+    showcase.querySelector("[data-next]")?.addEventListener("click", () => choose(index + 1));
+    play.addEventListener("click", () => setPaused(!paused));
+    picks.forEach((pick, i) => pick.addEventListener("click", () => choose(i)));
+    showcase.addEventListener("pointerenter", (event) => {
+      pointerInside = event.pointerType !== "touch";
+      schedule();
+    });
+    showcase.addEventListener("pointerleave", () => {
+      pointerInside = false;
+      schedule();
+    });
+    showcase.addEventListener("focusin", (event) => {
+      if (event.target === play) return;
+      if (!(event.relatedTarget instanceof Node) || !showcase.contains(event.relatedTarget)) setPaused(true);
+    });
+    showcase.addEventListener("focusout", () => setTimeout(schedule, 0));
+    document.addEventListener("visibilitychange", schedule);
+    reducedMotion.addEventListener("change", (event) => setPaused(event.matches));
+
+    show(0);
+    setPaused(paused);
+    showcase.classList.add("is-enhanced");
+    controls.hidden = false;
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.2 }).observe(stage);
+  }
+</script>
