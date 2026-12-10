@@ -14,14 +14,24 @@ const forestSrcset = [640, 960, 1440, 1920, 2560]
 
 const projects = [
   {
-    link: "https://loggy.dev",
-    title: "Loggy",
-    description: "A past project for bringing logs, metrics, traces, feature flags, and alerts together.",
+    title: "Blackwell",
+    description: "A local home control system I’m building for my touchscreen, radios, and smart devices.",
   },
   {
-    link: "https://ashfront.com",
-    title: "Ashfront",
-    description: "My print-on-demand clothing line.",
+    link: "https://platewaco.com",
+    title: "Plate Waco",
+    description: "Weekly family meals made and delivered in the Waco area.",
+  },
+  {
+    link: "http://wynnnaturalmuseum.com/",
+    title: "Wynn Natural Museum",
+    description: "A home collection of natural history specimens and the things I find in the field.",
+    status: "Coming soon",
+  },
+  {
+    link: "https://wynnpublishers.com",
+    title: "Wynn Publishers",
+    description: "An independent publishing project for books, zines, and other printed work.",
   },
   {
     link: "https://gracklemag.com",
@@ -34,14 +44,24 @@ const projects = [
     description: "My web agency.",
   },
   {
+    link: "https://cadiv.cc",
+    title: "Cadiv",
+    description: "A self-hosted tool for tracking rides and training.",
+  },
+  {
     link: "https://lisq.io",
     title: "Lisq",
     description: "A self-hosted app for keeping lists.",
   },
   {
-    link: "https://cadiv.cc",
-    title: "Cadiv",
-    description: "A self-hosted tool for tracking rides and training.",
+    link: "https://loggy.dev",
+    title: "Loggy",
+    description: "A past project for bringing logs, metrics, traces, feature flags, and alerts together.",
+  },
+  {
+    title: "Ashfront",
+    description: "My former print-on-demand clothing project.",
+    status: "Retired",
   },
 ];
 ---
@@ -82,7 +102,6 @@ const projects = [
     <section id="work" class="section shell" aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Selected projects</h2>
-        <p>A few things I’ve made, from software to a local magazine.</p>
       </div>
       <ul class="project-list">
         {projects.map((project) => <WorkItem {...project} />)}

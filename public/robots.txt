@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://robo-house.com/sitemap-index.xml

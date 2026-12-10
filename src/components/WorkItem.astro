@@ -1,20 +1,18 @@
 ---
 interface Props {
-  link: string;
+  link?: string;
   title: string;
   description: string;
+  status?: string;
 }
 
-const { link, title, description } = Astro.props;
+const { link, title, description, status } = Astro.props;
 ---
 
 <li class="project-entry">
-  <a class="project-link" href={link} target="_blank" rel="noopener noreferrer">
-    <div class="project-heading">
-      <h3>{title}</h3>
-      <span class="project-arrow" aria-hidden="true">↗</span>
-    </div>
-    <p>{description}</p>
-    <span class="project-domain">{new URL(link).hostname}</span>
-  </a>
+  <h3>
+    {link ? <a href={link} target="_blank" rel="noopener noreferrer">{title}</a> : title}
+    {status && <span class="project-status">{status}</span>}
+  </h3>
+  <p>{description}</p>
 </li>

@@ -1,3 +1,5 @@
+import { buildRideMap } from "./ride-map";
+
 export type StravaActivity = {
   id: number;
   name: string;
@@ -37,6 +39,7 @@ export type Ride = {
   startEndPoints: { start: [number, number]; end: [number, number] } | null;
   viewBox: string;
   markerR: number;
+  basemap?: ReturnType<typeof buildRideMap>;
 };
 
 const RIDE_TYPES = new Set([
@@ -123,6 +126,7 @@ function toRide(a: StravaActivity): Ride {
     startEndPoints: startEnd,
     viewBox,
     markerR,
+    basemap: buildRideMap(coords),
   };
 }
 

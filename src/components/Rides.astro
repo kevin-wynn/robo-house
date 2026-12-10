@@ -24,6 +24,7 @@ if (!creds.accessToken && !hasRefresh) {
     console.warn("[rides] failed to fetch:", error);
   }
 }
+const basemap = ride?.basemap;
 ---
 
 <section id="rides" class="section shell" aria-labelledby="rides-title">
@@ -36,30 +37,50 @@ if (!creds.accessToken && !hasRefresh) {
     <article class="ride-entry" aria-labelledby="ride-name">
       <figure class="ride-route">
         <figcaption class="label">Route</figcaption>
-        <svg
-          viewBox={ride.viewBox}
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label={`Route outline for ${ride.name}`}
-        >
-          <path
-            d={ride.pathD}
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            vector-effect="non-scaling-stroke"
-          />
-          {ride.startEndPoints && (
-            <circle
-              class="ride-start"
-              cx={ride.startEndPoints.start[0]}
-              cy={ride.startEndPoints.start[1]}
-              r={ride.markerR}
-            />
-          )}
-        </svg>
+        {basemap ? (
+          <div class="ride-map">
+            <svg viewBox={basemap.viewBox} role="img" aria-label={`Map of ${ride.name}`}>
+              <g class="ride-map-tiles" aria-hidden="true">
+                {basemap.tiles.map(({ href, x, y }) => (
+                  <image href={href} x={x} y={y} width={basemap.tileSize} height={basemap.tileSize} />
+                ))}
+              </g>
+              <path class="ride-map-outline" d={basemap.pathD} />
+              <path class="ride-map-track" d={basemap.pathD} />
+              <circle class="ride-map-start" cx={basemap.start[0]} cy={basemap.start[1]} r="5" />
+            </svg>
+            <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+          </div>
+        ) : (
+          <>
+            <svg
+              class="ride-outline"
+              viewBox={ride.viewBox}
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label={`Route outline for ${ride.name}`}
+            >
+              <path
+                d={ride.pathD}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+              {ride.startEndPoints && (
+                <circle
+                  class="ride-start"
+                  cx={ride.startEndPoints.start[0]}
+                  cy={ride.startEndPoints.start[1]}
+                  r={ride.markerR}
+                />
+              )}
+            </svg>
+            <p class="ride-map-note">Only the route outline is available for this ride.</p>
+          </>
+        )}
       </figure>
 
       <div class="ride-details">
