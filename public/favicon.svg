@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0a0a0a"/>
-  <text x="50" y="72" font-family="monospace" font-size="60" font-weight="900" text-anchor="middle" fill="#f5f0e8">R</text>
+  <rect width="100" height="100" fill="#363f30"/>
+  <rect x="9" y="9" width="82" height="82" fill="none" stroke="#bda475" stroke-width="2"/>
+  <text x="50" y="73" font-family="Georgia, serif" font-size="68" text-anchor="middle" fill="#f3efe4">R</text>
 </svg>

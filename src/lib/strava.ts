@@ -219,6 +219,5 @@ function formatDate(iso: string): string {
       month: "short",
       day: "2-digit",
       year: "numeric",
-    })
-    .toUpperCase();
+    });
 }

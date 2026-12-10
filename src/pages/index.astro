@@ -1,227 +1,100 @@
 ---
 import About from "../components/About.astro";
-import HiringCTA from "../components/HiringCTA.astro";
 import Nav from "../components/Nav.astro";
 import Rides from "../components/Rides.astro";
 import WorkItem from "../components/WorkItem.astro";
 import Base from "../layouts/Base.astro";
+
+const projects = [
+  {
+    link: "https://loggy.dev",
+    title: "Loggy",
+    description: "A past project for bringing logs, metrics, traces, feature flags, and alerts together.",
+  },
+  {
+    link: "https://ashfront.com",
+    title: "Ashfront",
+    description: "My print-on-demand clothing line.",
+  },
+  {
+    link: "https://gracklemag.com",
+    title: "Grackle",
+    description: "An independent magazine about food, music, art, and the people behind them in Waco.",
+  },
+  {
+    link: "https://badcatch.com",
+    title: "Bad Catch",
+    description: "My web agency.",
+  },
+  {
+    link: "https://lisq.io",
+    title: "Lisq",
+    description: "A self-hosted app for keeping lists.",
+  },
+  {
+    link: "https://cadiv.cc",
+    title: "Cadiv",
+    description: "A self-hosted tool for tracking rides and training.",
+  },
+];
 ---
 
-<Base title="ROBO HOUSE" description="Kevin Wynn. Builder. Robo House.">
-  <main class="min-h-screen bg-cream text-ink font-mono overflow-hidden">
-    <Nav />
+<Base
+  title="Robo House | Kevin Wynn"
+  description="Kevin Wynn’s personal site in Waco, Texas. Independent projects, music, and notes from the bike."
+>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <Nav />
 
-    <!-- HERO -->
-    <section
-      class="relative min-h-screen flex flex-col justify-end pb-16 px-6 md:px-12"
-    >
-      <!-- BIG TYPE -->
-      <div class="relative z-10">
-        <div class="overflow-hidden mb-2">
-          <h1
-            class="font-condensed font-black italic leading-none select-none"
-            style="font-size: clamp(5rem, 22vw, 22rem); letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 2px var(--red);"
-          >
-            ROBO
-          </h1>
-        </div>
-        <div class="overflow-hidden">
-          <h1
-            class="font-condensed font-black leading-none select-none"
-            style="font-size: clamp(5rem, 22vw, 22rem); letter-spacing: -0.02em; color: var(--ink);"
-          >
-            HOUSE
-          </h1>
-        </div>
+  <main id="main-content" tabindex="-1">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="label hero-byline">Kevin Wynn</p>
+        <h1 id="page-title">Robo House</h1>
+        <p class="hero-intro">
+          I’m Kevin, a software engineer in Waco, Texas. This is where I keep
+          the things I make and a few things I enjoy.
+        </p>
+        <a class="text-link hero-link" href="#work">
+          Browse the projects <span aria-hidden="true">↓</span>
+        </a>
       </div>
 
-      <!-- VERTICAL LABEL LEFT -->
-      <div
-        class="absolute left-6 top-1/2 -translate-y-1/2 writing-vertical text-xs tracking-widest text-muted uppercase hidden md:block"
-      >
-        Est. 2024 — TEXAS
-      </div>
-
-      <!-- BOTTOM META -->
-      <div class="relative z-10 flex justify-between items-end mt-12">
-        <div>
-          <p class="text-xs tracking-widest text-muted uppercase mb-1">
-            Kevin Wynn
-          </p>
-          <p class="text-xs tracking-widest text-muted uppercase">
-            I Am The Stack
-          </p>
-        </div>
-        <div class="text-right">
-          <p class="text-xs tracking-widest text-muted uppercase">Scroll</p>
-          <div class="w-px h-12 bg-muted ml-auto mt-2 opacity-40"></div>
-        </div>
+      <div class="hero-plate">
+        <img
+          src="/images/study-still-life.webp"
+          alt=""
+          width="960"
+          height="1200"
+          fetchpriority="high"
+        />
       </div>
     </section>
 
-    <!-- HIRING CTA -->
-    <HiringCTA />
-
-    <!-- WORK SECTION -->
-    <section id="work" class="px-6 md:px-12 py-24 border-t border-ink/10">
-      <div class="flex justify-between items-baseline mb-16">
-        <h2
-          class="font-condensed font-black text-5xl md:text-7xl italic tracking-tight"
-        >
-          THE WORK
-        </h2>
-        <span
-          class="text-xs tracking-widest text-muted uppercase hidden md:block"
-          >Selected Projects</span
-        >
+    <section id="work" class="section shell" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected projects</h2>
+        <p>A few things I’ve made, from software to a local magazine.</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-ink/10">
-        <WorkItem
-          link="https://loggy.dev"
-          title="LOGGY"
-          description="Observability for developers. Logs, metrics, traces, feature flags, alerting, etc..."
-          number="01"
-          variant="red"
-        />
-
-        <WorkItem
-          link="https://ashfront.com"
-          title="ASHFRONT"
-          description="Print on demand clothing line"
-          number="02"
-          variant="black"
-        />
-
-        <WorkItem
-          link="https://gracklemag.com"
-          title="GRACKLE"
-          description="Indie culture mag in Waco, TX. Food, music, art, and the weirdos who make it."
-          number="03"
-          variant="black"
-        />
-
-        <WorkItem
-          link="https://badcatch.com"
-          title="BADCATCH"
-          description="Personal web agency, basically this but more professional"
-          number="04"
-          variant="red"
-        />
-
-        <WorkItem
-          link="https://lisq.io"
-          title="LISQ"
-          description="Omg a list app!.. or should I say. Tacticool lists. Self hosted, cool af."
-          number="05"
-          variant="red"
-        />
-
-        <WorkItem
-          link="https://cadiv.cc"
-          title="CADIV"
-          description="Self hosted cycling insights and training."
-          number="06"
-          variant="black"
-        />
-
-        <!-- WYNN PUBLISHERS -->
-        <!-- <a
-          href="https://wynnpublishers.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-cream p-8 md:p-12 flex flex-col justify-between min-h-64 hover:bg-ink hover:text-cream transition-colors duration-500 cursor-crosshair"
-        >
-          <div class="flex justify-between items-start">
-            <span
-              class="text-xs tracking-widest uppercase text-muted group-hover:text-cream/50 transition-colors"
-              >05</span
-            >
-            <span
-              class="text-xs tracking-widest uppercase text-muted group-hover:text-cream/50 transition-colors"
-              >wynnpublishers.com ↗</span
-            >
-          </div>
-          <div>
-            <h3
-              class="font-condensed font-black text-4xl md:text-5xl italic tracking-tight mb-3 group-hover:text-cream transition-colors"
-            >
-              WYNN PUBLISHERS
-            </h3>
-            <p
-              class="text-xs tracking-wide text-muted group-hover:text-cream/60 transition-colors leading-relaxed max-w-xs"
-            >
-              Independent publishing house. Books, zines, and printed matter.
-            </p>
-          </div>
-        </a> -->
-
-        <!-- WYNN CONTRACTORS -->
-        <!-- <a
-          href="https://wynncontracting.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group bg-cream p-8 md:p-12 flex flex-col justify-between min-h-64 hover:bg-red hover:text-cream transition-colors duration-500 cursor-crosshair"
-        >
-          <div class="flex justify-between items-start">
-            <span
-              class="text-xs tracking-widest uppercase text-muted group-hover:text-cream/70 transition-colors"
-              >06</span
-            >
-            <span
-              class="text-xs tracking-widest uppercase text-muted group-hover:text-cream/70 transition-colors"
-              >wynncontracting.com ↗</span
-            >
-          </div>
-          <div>
-            <h3
-              class="font-condensed font-black text-4xl md:text-5xl italic tracking-tight mb-3 group-hover:text-cream transition-colors"
-            >
-              WYNN CONTRACTORS
-            </h3>
-            <p
-              class="text-xs tracking-wide text-muted group-hover:text-cream/60 transition-colors leading-relaxed max-w-xs"
-            >
-              General contracting. Built right, built to last.
-            </p>
-          </div>
-        </a> -->
-      </div>
+      <ul class="project-list">
+        {projects.map((project) => <WorkItem {...project} />)}
+      </ul>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="px-6 md:px-12 py-24 border-t border-ink/10">
-      <About />
-    </section>
-
-    <!-- RIDES -->
+    <About />
     <Rides />
-
-    <!-- FOOTER -->
-    <footer
-      class="px-6 md:px-12 py-12 border-t border-ink/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
-    >
-      <div>
-        <p class="font-condensed font-black text-2xl tracking-tight">
-          <span class="italic" style="color:var(--red)">ROBO</span> HOUSE
-        </p>
-        <p class="text-xs tracking-widest text-muted uppercase mt-1">
-          Kevin Wynn
-        </p>
-      </div>
-      <div class="flex gap-8 text-xs tracking-widest uppercase text-muted">
-        <a
-          href="https://github.com/kevin-wynn"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-ink transition-colors">GitHub</a
-        >
-        <a
-          href="mailto:kevin@robo-house.com"
-          class="hover:text-ink transition-colors">Email</a
-        >
-      </div>
-      <p class="text-xs tracking-widest text-muted uppercase">© 2025</p>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="footer-name" href="#top">Robo House</a>
+        <p>© {new Date().getFullYear()} Kevin Wynn</p>
+      </div>
+      <nav class="footer-links" aria-label="Contact">
+        <a href="https://github.com/kevin-wynn" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="mailto:kevin@robo-house.com">Email</a>
+      </nav>
+    </div>
+  </footer>
 </Base>
