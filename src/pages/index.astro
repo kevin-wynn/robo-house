@@ -5,6 +5,13 @@ import Rides from "../components/Rides.astro";
 import WorkItem from "../components/WorkItem.astro";
 import Base from "../layouts/Base.astro";
 
+// Aivars Vilks, Unsplash (ozO1rAc0eho).
+const forestPhoto = "https://images.unsplash.com/photo-1741926376117-85ec2cef9714";
+const forestImage = (width: number) => `${forestPhoto}?auto=format&fit=max&w=${width}&q=78`;
+const forestSrcset = [640, 960, 1440, 1920, 2560]
+  .map((width) => `${forestImage(width)} ${width}w`)
+  .join(", ");
+
 const projects = [
   {
     link: "https://loggy.dev",
@@ -47,8 +54,16 @@ const projects = [
   <Nav />
 
   <main id="main-content" tabindex="-1">
-    <section class="hero shell" aria-labelledby="page-title">
-      <div class="hero-copy">
+    <section class="hero" aria-labelledby="page-title">
+      <img
+        class="hero-photo"
+        src={forestImage(1440)}
+        srcset={forestSrcset}
+        sizes="100vw"
+        alt=""
+        fetchpriority="high"
+      />
+      <div class="hero-copy shell">
         <p class="label hero-byline">Kevin Wynn</p>
         <h1 id="page-title">Robo House</h1>
         <p class="hero-intro">
@@ -59,15 +74,8 @@ const projects = [
           Browse the projects <span aria-hidden="true">↓</span>
         </a>
       </div>
-
-      <div class="hero-plate">
-        <img
-          src="/images/study-still-life.webp"
-          alt=""
-          width="960"
-          height="1200"
-          fetchpriority="high"
-        />
+      <div class="hero-credit shell">
+        <a href="https://unsplash.com/photos/ozO1rAc0eho">Photo by Aivars Vilks on Unsplash</a>
       </div>
     </section>
 

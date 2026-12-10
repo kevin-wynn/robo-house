@@ -184,12 +184,46 @@ section[id] {
 }
 
 .hero {
+  --focus: #d9ba7a;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  align-items: center;
-  gap: clamp(1.75rem, 6vw, 5.5rem);
-  padding-block: clamp(2.5rem, 6vw, 5rem);
-  border-block-end: 3px double var(--rule);
+  grid-template-rows: 1fr auto;
+  min-height: clamp(29rem, 45vw, 40rem);
+  background: var(--olive);
+  color: var(--paper);
+  border-block-end: 3px double var(--brass);
+}
+
+.hero-photo,
+.hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.hero::before {
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(16 25 18 / 86%), rgb(16 25 18 / 70%) 42%, rgb(16 25 18 / 20%));
+  content: "";
+}
+
+.hero-copy {
+  align-self: center;
+  padding-block: clamp(2.75rem, 7vw, 5.5rem);
+}
+
+.hero .hero-byline,
+.hero h1 {
+  color: inherit;
 }
 
 .hero-byline {
@@ -215,7 +249,6 @@ section[id] {
 .hero-intro {
   max-width: 29ch;
   margin-block-start: 1.35rem;
-  color: var(--walnut);
   font-size: clamp(1.12rem, 2vw, 1.45rem);
   line-height: 1.55;
 }
@@ -238,20 +271,20 @@ section[id] {
   margin-block-start: 1.05rem;
 }
 
-.hero-plate {
-  padding: .45rem;
-  border: 1px solid var(--brass);
-  background: var(--ivory);
+.hero .hero-link {
+  color: inherit;
 }
 
-.hero-plate img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.04;
-  object-fit: cover;
-  object-position: center 55%;
-  background: var(--walnut);
+.hero-credit {
+  display: flex;
+  justify-content: flex-end;
+  padding-block-end: .85rem;
+  font: 500 .7rem / 1.4 var(--font-label);
+}
+
+.hero-credit a {
+  padding: .2rem .45rem;
+  background: rgb(16 25 18 / 85%);
 }
 
 .section,
@@ -449,7 +482,6 @@ section[id] {
 }
 
 @media (max-width: 42rem) {
-  .hero,
   .about-inner,
   .ride-entry {
     grid-template-columns: minmax(0, 1fr);
@@ -459,12 +491,8 @@ section[id] {
     font-size: clamp(3.4rem, 12vw, 5.7rem);
   }
 
-  .hero-plate {
-    max-width: 34rem;
-  }
-
-  .hero-plate img {
-    aspect-ratio: 1.35;
+  .hero::before {
+    background: rgb(16 25 18 / 70%);
   }
 
   .ride-route {
