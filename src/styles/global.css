@@ -203,7 +203,7 @@ section[id] {
 .hero-photo {
   z-index: -2;
   object-fit: cover;
-  object-position: center 52%;
+  object-position: 56% 55%;
 }
 
 .hero::before {

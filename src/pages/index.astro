@@ -5,11 +5,11 @@ import Rides from "../components/Rides.astro";
 import ProjectShowcase from "../components/ProjectShowcase.astro";
 import Base from "../layouts/Base.astro";
 
-// Aivars Vilks, Unsplash (ozO1rAc0eho).
-const forestPhoto = "https://images.unsplash.com/photo-1741926376117-85ec2cef9714";
-const forestImage = (width: number) => `${forestPhoto}?auto=format&fit=max&w=${width}&q=78`;
-const forestSrcset = [640, 960, 1440, 1920, 2560]
-  .map((width) => `${forestImage(width)} ${width}w`)
+// Eric Ward, Unsplash (R4lFk-d37ng).
+const heroPhoto = "https://images.unsplash.com/photo-1499365265913-51eac7765412";
+const heroImage = (width: number) => `${heroPhoto}?auto=format&fit=max&w=${width}&q=78`;
+const heroSrcset = [640, 960, 1440, 1920, 2560]
+  .map((width) => `${heroImage(width)} ${width}w`)
   .join(", ");
 
 const projects = [
@@ -116,8 +116,8 @@ const projects = [
     <section class="hero" aria-labelledby="page-title">
       <img
         class="hero-photo"
-        src={forestImage(1440)}
-        srcset={forestSrcset}
+        src={heroImage(1440)}
+        srcset={heroSrcset}
         sizes="100vw"
         alt=""
         fetchpriority="high"
@@ -134,7 +134,7 @@ const projects = [
         </a>
       </div>
       <div class="hero-credit shell">
-        <a href="https://unsplash.com/photos/ozO1rAc0eho">Photo by Aivars Vilks on Unsplash</a>
+        <a href="https://unsplash.com/photos/two-white-yachts-on-body-of-water-R4lFk-d37ng">Photo by Eric Ward on Unsplash</a>
       </div>
     </section>
 
