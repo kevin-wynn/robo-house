@@ -5,12 +5,14 @@ export default function ScrollPrint() {
   useEffect(() => {
     const canvas = film.current!;
     const cover = canvas.closest<HTMLElement>(".cover")!;
+    const poster = cover.querySelector<HTMLElement>(".type-box")!;
     const opening = cover.parentElement!;
     const stamp = cover.querySelector<HTMLAnchorElement>(".stamp")!;
     const about = document.getElementById("about")!;
     const icon = document.querySelector<HTMLLinkElement>("link[data-eye]")!;
     const original = icon.href;
     const still = matchMedia("(prefers-reduced-motion: reduce), print");
+    const phone = matchMedia("(max-width: 700px) and (orientation: portrait)");
     let release: (() => void) | undefined;
     let version = 0;
     function stop() {
@@ -27,7 +29,7 @@ export default function ScrollPrint() {
       try {
         const { createPress } = await import("../lib/letterpress");
         if (id !== version) return;
-        const press = await createPress(canvas);
+        const press = await createPress(canvas, phone.matches);
         if (!press) {
           if (id === version) opening.classList.add("static");
           return;
@@ -66,7 +68,7 @@ export default function ScrollPrint() {
         const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
         function resize() {
           travel = opening.offsetHeight - cover.offsetHeight;
-          press!.resize(cover.offsetWidth,cover.offsetHeight);
+          press!.resize(cover.offsetWidth, cover.offsetHeight, poster.offsetHeight);
           paint();
         }
         opening.classList.add("playing");
@@ -94,6 +96,7 @@ export default function ScrollPrint() {
     const events = new AbortController();
     const options = {signal:events.signal};
     still.addEventListener("change",start,options);
+    phone.addEventListener("change",start,options);
     canvas.addEventListener("webglcontextlost",e=>{ e.preventDefault(); stop(); },options);
     canvas.addEventListener("webglcontextrestored",start,options);
     start();

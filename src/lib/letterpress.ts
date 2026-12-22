@@ -33,12 +33,12 @@ async function cut(prefix: string) {
   return new CanvasTexture(sheet);
 }
 
-// The third drawing includes the counter on the same plate as the lettering.
-async function speedwayPlate() {
-  const drawing = await source("speedway.svg");
+// These drawings include the black counter on the same plate as the white ink.
+async function plate(name: string, width: number, height: number) {
+  const drawing = await source(name + ".svg");
   const sheet = document.createElement("canvas");
-  sheet.width = 2048;
-  sheet.height = 1152;
+  sheet.width = width;
+  sheet.height = height;
   sheet.getContext("2d")!.drawImage(drawing, 0, 0, sheet.width, sheet.height);
   return new CanvasTexture(sheet);
 }
@@ -48,7 +48,8 @@ async function speedwayPlate() {
 const fragmentShader = `
   varying vec2 at;
   uniform sampler2D archivo, knewave, speedway, chromeInk, daybreak;
-  uniform float drive, through, exitZoom, travel, aspect, fit;
+  uniform float drive, through, exitZoom, travel, aspect, fit, posterHeight;
+  uniform bool phone;
   const vec3 black = vec3(17.,16.,14.) / 255.;
   const vec3 orange = vec3(255.,75.,12.) / 255.;
 
@@ -80,7 +81,8 @@ const fragmentShader = `
     float run = (travel - 2.1);
     float x = p.x + run * .32;
     float y = p.y + .43 * (p.x-.5) - .5 + .115*sin(7.*x - 1.);
-    vec2 tile = vec2(13.*x + .9*sin(8.*y + 3.*x), y*8.);
+    vec2 tile = vec2(x,y) * (phone ? vec2(8.,16.) : vec2(13.,8.));
+    tile.x += .9*sin(8.*y + 3.*x);
     vec2 grid = sin(3.14159 * tile);
     float check = grid.x * grid.y;
     float aa = max(fwidth(check) * .55, .0001);
@@ -96,9 +98,13 @@ const fragmentShader = `
   }
   void main() {
     vec2 p = vec2(at.x, 1.-at.y);
-    float archHeight = mix(fit, 1., smoothstep(0., .22, drive));
-    // The Knewave cut is in ROBO's first o, left of the first dive.
-    vec2 b = into(p, vec2(.3827,.3643), through, 5.35);
+    // The 800 x 1600 phone plates stack RO / BO / HO / USE. Dive through
+    // the O in BO, then RO, then HO, using the center of each drawn counter.
+    vec2 sheet = vec2(800.,1600.);
+    vec2 bo = phone ? vec2(598.,657.) / sheet : vec2(.867,.3032);
+    vec2 ro = phone ? vec2(605.,295.) / sheet : vec2(.3827,.3643);
+    vec2 ho = phone ? vec2(607.,988.) / sheet : vec2(475.,682.) / vec2(1600.,900.);
+    vec2 b = into(p, ro, through, 5.35);
     vec2 brush = maskAt(knewave, b);
     float dawnHeight = mix(1., fit, smoothstep(.79,1.,drive)) +
       (1.-fit)*smoothstep(0.,.17,through);
@@ -109,11 +115,13 @@ const fragmentShader = `
     vec3 layer = mix(black, dawn, mix(1.-brush.x, brush.x, negative));
     float alpha = 1.;
     if (through > 0.) {
-      // Centre of the slanted O in HOUSE on the 1600 x 900 drawing.
-      vec2 c = into(p, vec2(475.,682.) / vec2(1600.,900.), exitZoom, 4.8);
+      // On phones the portrait sits above the biography. Aim at the face.
+      vec2 finalFrame = p;
+      if (phone) finalFrame.y += .27 * smoothstep(0., .52, exitZoom);
+      vec2 c = into(finalFrame, ho, exitZoom, 4.8);
       vec2 block = maskAt(speedway, c);
       vec3 red = vec3(1., .223, .077);
-      float shadow = maskAt(speedway, c - vec2(.008,.015)).x;
+      float shadow = maskAt(speedway, c - (phone ? vec2(.012,.006) : vec2(.008,.015))).x;
       vec3 stock = mix(red, black, shadow);
       vec3 printInk = raceInk(vec2(p.x, (p.y-.5)/fit+.5));
       vec3 third = mix(stock, printInk, block.x);
@@ -122,11 +130,16 @@ const fragmentShader = `
       third *= .91 + .12 * wear;
       vec3 windowInk = mix(red, third, smoothstep(.13,.3,through));
       layer = mix(layer, windowInk, brush.y * smoothstep(.01,.12,through));
-      alpha = 1. - block.y * smoothstep(.015,.17,exitZoom);
+      float reveal = phone ? smoothstep(.24,.42,exitZoom) : smoothstep(.015,.17,exitZoom);
+      alpha = 1. - block.y * reveal;
     }
     if (drive < 1.) {
-      vec2 a = into(p, vec2(.867,.3032), drive, 4.08);
+      // Fit the first print above the toolbar, then use the full canvas.
+      // Scrolling never resizes the drawing buffer or moves the About anchor.
+      float height = mix(posterHeight, 1., smoothstep(0., .15, travel));
+      vec2 a = into(vec2(p.x, p.y / height), bo, drive, 4.08);
       vec2 metal = maskAt(archivo, a);
+      float archHeight = mix(fit, 1., smoothstep(0., .22, drive));
       vec2 inkA = cover(p, archHeight) * (1. - .14*drive) + vec2(.12,.04)*drive;
       vec3 chrome = mix(texture2D(chromeInk, inkA).rgb, vec3(.769,.937,.957), .39);
       vec3 base = mix(black, chrome, metal.x);
@@ -138,11 +151,14 @@ const fragmentShader = `
     gl_FragColor = vec4(layer, alpha);
   }`;
 
-export async function createPress(canvas: HTMLCanvasElement) {
+export async function createPress(canvas: HTMLCanvasElement, phone: boolean) {
   const context = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false });
   if (!context) return null;
-  const [archivo, knewave, speedway, archImage, dawnImage] = await Promise.all([
-    cut(""), cut("knewave-"), speedwayPlate(), source("arch.webp"), source("dawn.webp"),
+  const masks = phone
+    ? ["archivo", "knewave", "speedway"].map(name => plate("phone-" + name, 1024, 2048))
+    : [cut(""), cut("knewave-"), plate("speedway", 2048, 1152)];
+  const [[archivo, knewave, speedway], archImage, dawnImage] = await Promise.all([
+    Promise.all(masks), source("arch.webp"), source("dawn.webp"),
   ]);
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, premultipliedAlpha: false });
   const chromeInk = new Texture(archImage);
@@ -160,7 +176,7 @@ export async function createPress(canvas: HTMLCanvasElement) {
     archivo: { value: archivo }, knewave: { value: knewave }, speedway: { value: speedway },
     chromeInk: { value: chromeInk }, daybreak: { value: daybreak },
     drive: { value: 0 }, through: { value: 0 }, exitZoom: { value: 0 }, travel: { value: 0 },
-    aspect: { value: 1 }, fit: { value: 1 },
+    aspect: { value: 1 }, fit: { value: 1 }, phone: { value: phone }, posterHeight: { value: 1 },
   };
   const material = new ShaderMaterial({
     uniforms, fragmentShader, depthTest: false, depthWrite: false,
@@ -173,11 +189,12 @@ export async function createPress(canvas: HTMLCanvasElement) {
   const geometry = new PlaneGeometry(2, 2);
   scene.add(new Mesh(geometry, material));
   return {
-    resize(width: number, height: number) {
+    resize(width: number, height: number, posterHeight: number) {
       const density = Math.min(2, window.devicePixelRatio, Math.sqrt(4500000 / (width * height)));
       renderer.setSize(Math.round(width * density), Math.round(height * density), false);
       uniforms.aspect.value = width / height;
-      uniforms.fit.value = width / height <= .8 ? .72 : 1;
+      uniforms.posterHeight.value = posterHeight / height;
+      uniforms.fit.value = !phone && width / height <= .8 ? .72 : 1;
     },
     paint(travel: number, drive: number, through: number, exitZoom: number) {
       uniforms.travel.value = travel;

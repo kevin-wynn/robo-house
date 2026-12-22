@@ -30,8 +30,8 @@ a:hover {text-decoration:underline;text-underline-offset:.17em}
 }
 .reading-copy p {max-width:54ch;text-wrap:pretty}
 .reading-copy p + p {margin-top:.75em}
-#opening {position:relative;z-index:3;pointer-events:none}
-.cover {position:relative;container-type:size;height:100svh;overflow:clip}
+#opening {position:relative;z-index:3;pointer-events:none;--screen:100svh;--travel:252svh}
+.cover {position:relative;container-type:size;height:var(--screen);overflow:clip}
 .type-box {position:absolute;inset:0;background:var(--ink)}
 .type-box::before {
   content:""; position:absolute; inset:0;
@@ -51,13 +51,24 @@ a:hover {text-decoration:underline;text-underline-offset:.17em}
   .type-box::before {inset-block:14%;mask-position:center top -1.6cqh,center top 36.88cqh}
   .stamp {top:35.83%;left:78%;font-size:8.3vw;rotate:-17deg}
 }
+@media (max-width:700px) and (orientation:portrait) {
+  /* Fill the space behind retracting browser bars without changing scroll distance. */
+  #opening.playing {--screen:100lvh}
+  .type-box {height:100svh}
+  .type-box::before {
+    inset:0;
+    mask:url("/art/phone-archivo.svg") center / 100% 100% no-repeat;
+    mask-mode:luminance;
+  }
+  .stamp {top:41svh;left:72%;font-size:10.5vw;rotate:-17deg}
+}
 .ink-film {position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #opening.playing .cover {position:sticky;top:0}
 #opening.playing .type-box {visibility:hidden}
 #opening.playing .ink-film {opacity:1}
-#opening.playing {height:352svh;margin-bottom:-100svh}
+#opening.playing {height:calc(var(--travel) + var(--screen));margin-bottom:calc(-1 * var(--screen))}
 @media screen and (scripting:enabled) and (prefers-reduced-motion:no-preference) {
-  #opening:not(.playing,.static) {height:252svh}
+  #opening:not(.playing,.static) {height:var(--travel)}
   #opening:not(.playing) .cover {position:sticky;top:0}
 }
 .blog-print {display:block}
