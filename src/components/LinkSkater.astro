@@ -1,0 +1,49 @@
+<svg viewBox="0 0 64 64" aria-hidden="true" fill="#fff2cf" stroke="#151219" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g class="rider">
+    <g class="stance">
+      <path d="M24 34Q15 36 18 44M34 34Q47 31 42 43" stroke-width="5" fill="none"/>
+      <path d="M14 43Q19 39 23 43L28 46Q30 50 25 50H13Q11 47 14 43ZM38 43Q41 39 46 42L52 46Q54 50 49 50H38Q35 49 38 43Z"/>
+    </g>
+    <g class="torso">
+      <g class="arms">
+        <path d="M18 27Q10 31 8 22M42 25Q51 31 56 22" stroke-width="4" fill="none"/>
+        <path d="M5 23Q1 18 4 16Q6 14 9 17Q13 15 13 20Q12 25 5 23ZM52 23Q49 18 53 18Q54 13 58 15Q64 17 60 22Q56 26 52 23Z"/>
+      </g>
+      <circle cx="30" cy="24" r="15" stroke-width="3.5"/>
+      <circle cx="35" cy="25" r="10" fill="#50d8ec" stroke-width="2.5"/>
+      <circle cx="36" cy="26" r="6.5" fill="#151219" stroke="none"/>
+      <circle cx="33" cy="22" r="3" stroke="none"/>
+    </g>
+  </g>
+  <g class="deck">
+    <path d="M5 47Q11 50 18 50H47Q54 50 59 46L61 50Q57 56 47 56H16Q8 56 3 51Z" fill="#ff501b"/>
+    <path d="M17 59H18M46 59H47" stroke-width="6"/>
+  </g>
+</svg>
+<style>
+  @media (prefers-reduced-motion:no-preference) {
+    .rider,.deck,.arms,.torso {animation:jump 6s steps(4,end) infinite}
+    .deck {transform-origin:32px 52px;animation-name:flip}
+    .arms {transform-origin:30px 25px;animation-name:balance}
+    .torso {animation-name:crouch}
+    @keyframes crouch {
+      0%,64%,73%,78%,86%,100% {transform:translateY(0)}
+      67%,83% {transform:translateY(5px)}
+    }
+    @keyframes jump {
+      0%,67%,82%,100% {transform:translateY(0)}
+      73%,76% {transform:translateY(-7px)}
+    }
+    @keyframes flip {
+      0%,67%,82%,100% {transform:none}
+      70% {transform:translateY(-3px) rotate(-16deg)}
+      75% {transform:translateY(1px) rotate(-4deg) scaleY(-1)}
+      79% {transform:translateY(-3px) rotate(5deg)}
+    }
+    @keyframes balance {
+      0%,67%,85%,100% {transform:rotate(0)}
+      72% {transform:rotate(-11deg)}
+      79% {transform:rotate(12deg)}
+    }
+  }
+</style>

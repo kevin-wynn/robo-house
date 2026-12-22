@@ -1,0 +1,31 @@
+<svg viewBox="0 0 64 64" aria-hidden="true" fill="#fff2cf" stroke="#151219" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(23 33) rotate(-38)">
+    <g class="blaster">
+      <path d="M-10 9Q-5 24 4 17Q8 14 7 7" fill="none"/>
+      <path d="M-12 6Q-8 12-16 21Q-19 25-13 25H-6Q-3 25-3 22Q-6 16 1 8Z" fill="#50d8ec"/>
+      <path d="M9-5L29-3V3L9 5Z"/>
+      <path d="M-18 0Q-18-17 13-9V9Q-18 17-18 0Z" fill="#ff501b"/>
+      <path d="M-11-3Q-8-7 1-6" stroke="#fff2cf" stroke-width="3" fill="none"/>
+      <path d="M14-10V10M21-7V7" stroke-width="5"/>
+      <circle cx="30" cy="0" r="5.2" fill="#50d8ec"/>
+    </g>
+    <path class="ray" d="M35 0H49" stroke="#ff501b" stroke-width="5" opacity="0"/>
+  </g>
+</svg>
+<style>
+  @media (prefers-reduced-motion:no-preference) {
+    .blaster {transform-origin:-9px 16px;animation:link-recoil 6s steps(4) infinite}
+    .ray {transform-origin:35px 0;animation:link-shot 6s steps(3) infinite}
+    @keyframes link-recoil {
+      0%,45%,56%,100% {transform:none}
+      48% {transform:translateX(-3px) rotate(-9deg)}
+      53% {transform:rotate(2deg)}
+    }
+    @keyframes link-shot {
+      0%,45% {opacity:0;transform:scaleX(0)}
+      46% {opacity:1;transform:scaleX(.6)}
+      48% {opacity:1;transform:scaleX(1)}
+      52%,100% {opacity:0;transform:translateX(12px) scaleX(.15)}
+    }
+  }
+</style>

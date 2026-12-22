@@ -1,0 +1,297 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const range = (n: number) => Array.from({length:n}, (_,i) => i);
+
+// The peak of wave(10) is (638, 178) in the 1000 × 654 plot.
+const peak = { cx: "63.8%", cy: `${178 / 654 * 100}%` };
+
+// The same signal arrives a few beats later on each channel.
+const wave = (i: number) => {
+  const y = 286 + i * 12;
+  return `M-55 ${y}h162 q31 0 40 -25 t38 0 t38 0 t38 0
+    C270 ${y+22} 284 ${y+64} 316 ${y+30}
+    S410 ${y-62} 441 ${y+4}
+    S494 ${y+88} 522 ${y+13}
+    S584 ${y-228} 638 ${y-228}
+    S692 ${y+78} 755 ${y+78}
+    S810 ${y-87} 857 ${y-50}
+    S900 ${y+33} 949 ${y+6} T1120 ${y+12}`;
+};
+const bindings = [
+  { x:94, y:750, width:887, color:"#fb5837" },
+  { x:871, y:635, width:-848, color:"#1c67a8" },
+  { x:162, y:520, width:800, color:"#2c183a" },
+];
+---
+
+{id === "loggy" && (
+  <div class="scope" aria-hidden="true">
+    <div class="logotype">Loggy</div>
+    <svg viewBox="0 0 1000 654" preserveAspectRatio="none" fill="none">
+      <g stroke="currentColor" stroke-width="3">
+        {range(21).map(i => (
+          <path class="trace" d={wave(i)} pathLength="1" transform={`translate(${(10-i)*4} 0)`}
+            style={{"--delay":i*22+"ms"}} />
+        ))}
+      </g>
+      <path class="trace" d={wave(10)} pathLength="1" stroke="#ff764f" stroke-width="8" style="--delay:220ms"/>
+    </svg>
+    <!-- The plot stretches to fill the poster. Keep its reticle in screen coordinates. -->
+    <svg class="target" stroke="#ff764f">
+      <g stroke-width=".28%" stroke-dasharray="1% .9%">
+        <line x1={peak.cx} x2={peak.cx} y2="100%"/>
+        <line x1="57.5%" x2="100%" y1={peak.cy} y2={peak.cy}/>
+      </g>
+      <circle {...peak} r="3.55%" fill="#09222a" stroke-width=".55%"/>
+      <circle {...peak} r="1.6%" fill="#ff764f" stroke="none"/>
+    </svg>
+  </div>
+)}
+
+{id === "ashfront" && (
+  <div class="denim" aria-hidden="true">
+    <svg viewBox="0 0 1000 630">
+      <defs>
+        <pattern id="woven" width="7" height="7" patternUnits="userSpaceOnUse">
+          <path d="M0 0V7M3 4H7" stroke="#222126" stroke-width="1.2" opacity=".18"/>
+        </pattern>
+        <path id="ticket" d="M69 124H765L925 227V324L765 427H69Z"/>
+      </defs>
+      <g class="tags">
+        <g class="back-tag">
+          <use href="#ticket" fill="#f92e33"/>
+          <g stroke="#201f23">
+            {range(33).map(i => (
+              <path d={`M${405 + i*8} 300v111`} stroke-width={(i*5)%7+1}/>
+            ))}
+            <g stroke-width="6" fill="none" transform="translate(-352 9)">
+              <path d="M467 341l9 48h55l8-48m-67 12q8-8 16 0t16 0t16 0t16 0"/>
+              <path d="M565 389l32-51 33 51z"/>
+              <rect x="660" y="337" width="55" height="55"/>
+              <circle cx="687.5" cy="364.5" r="20"/>
+            </g>
+          </g>
+        </g>
+        <use href="#ticket" fill="#131319" y="9"/>
+        <use href="#ticket" fill="#fff2d9"/>
+        <path d="M87 142H762L908 235V316L762 409H87Z" stroke="#694b41" stroke-width="2.5"
+          stroke-dasharray="10 5" fill="none"/>
+        <image href="/art/projects/ashfront-logo.png" x="102" y="172" width="638" height="210" />
+        <use href="#ticket" fill="url(#woven)"/>
+        <circle cx="818" cy="275" r="36" fill="#282329" stroke="#c5aa79" stroke-width="13"/>
+        <circle cx="818" cy="275" r="34" fill="none" stroke="#6e4936" stroke-width="3"/>
+        <path d="M818 275Q824 222 865 221T917 270Q920 304 880 302Q857 303 829 278"
+          stroke="#1d1b1e" stroke-width="14" fill="none"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path id="cord" d="M818 275C716 10 922 63 764-320M814 275C743 36 917 73 853-320"/>
+        <use href="#cord" stroke="#251e20" stroke-width="17"/>
+        <use href="#cord" stroke="#c5a882" stroke-width="10"/>
+        <use href="#cord" stroke="#fff1cf" stroke-width="5" stroke-dasharray="4 5"/>
+      </g>
+    </svg>
+  </div>
+)}
+
+{id === "wynn-publishers" && (
+  <div class="imprint" aria-hidden="true">
+    <div class="imprint-title">Wynn<br/><i>Publishers</i></div>
+    <svg class="volumes" viewBox="0 0 1000 920" stroke="#2c183a" stroke-linejoin="round">
+      <defs>
+        <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+          <circle cx="5" cy="5" r="2.4" fill="#2c183a" stroke="none"/>
+        </pattern>
+        <path id="folio" d="M490 125Q651 3 874 71L953 373Q708 315 490 464Z"/>
+        <path id="tern" d="M0 1Q22 -2 41 14Q56 -7 79 -5Q59 3 43 26Q26 10 0 1" />
+        <path id="spark" d="M0-23Q2-2 17 0Q2 2 0 23Q-2 2-17 0Q-2-2 0-23Z"/>
+        <g id="tape" stroke="none">
+          <path d="M0 0L124 1L122 6L126 8L122 12L125 15L121 20L125 24L122 28L124 32L1 31L4 28L0 25L5 22L1 19L4 14L0 12L4 9L1 7L4 4Z"
+            fill="#f6c660" opacity=".8"/>
+          <path d="M6 4H95M26 14h93M9 28h50m11 0h40" stroke="#fff4d4" stroke-width="1.8" opacity=".55"/>
+          <path d="M11 20H76M22 25H49M84 9h36" stroke="#cf863e" stroke-width="1.3" opacity=".52"/>
+        </g>
+        <path id="blast" d="M869 616L881 636L841 669L786 703L772 722L687 784L647 827L500 982L534 912L402 996L487 879L434 891L509 831L418 824L553 772L657 736L748 679L800 652L835 632Z"/>
+        <clipPath id="rocket-cut"><use href="#blast"/></clipPath>
+        <clipPath id="earth-cut"><circle cx="637" cy="187" r="101"/></clipPath>
+        <clipPath id="whale-cut" clipPathUnits="objectBoundingBox">
+          <polygon points="0,.63 .04,.6 .08,.49 .14,.42 .21,.32 .31,.25 .41,.21 .57,.185
+            .69,.19 .77,.17 .8,.146 .82,.145 .86,.195 .85,.24 .83,.3 .77,.375 .69,.485
+            .62,.545 .45,.64 .32,.7 .24,.78 .22,.755 .15,.79 .12,.84 .25,.86 .34,.82
+            .51,.83 .65,.79 .81,.81 .98,.78 .96,.97 .58,.99 .31,.97 .01,1"/>
+        </clipPath>
+      </defs>
+      {bindings.map(({x,y,width,color},i) => (
+        <g transform={`translate(${x} ${y}) scale(${width/840},1)`}>
+          <g class="volume" style={{"--delay":i*145+"ms"}}>
+            <path d="M840 0H53C-20 0-20 115 53 115H840V99H59C5 99 5 16 59 16H840Z"
+              fill={color} stroke-width="6"/>
+            <path d="M820 16H58C5 16 5 99 58 99H820Q808 57 820 16Z" fill="#ffefd1" stroke-width="4"/>
+            <path d="M61 16C11 16 11 99 61 99H168Q117 53 203 16Z" fill="url(#halftone)" stroke="none"/>
+            {range(7).map(n => (
+              <path d={`M${44 + (n*53 + i*17)%234} ${27 + n*10} h${310 + n*15} m28 0h${12 + 9*n}`}
+                stroke-width={n%3+1}/>
+            ))}
+            <path d="M807 36H682M805 60H757M807 83H569" stroke-width="2"/>
+          </g>
+        </g>
+      ))}
+      <g class="open-book" stroke-width="6">
+        <!-- Both sides of the spread share a single sewn edge. -->
+        <path d="M2 437Q232 382 490 451Q753 388 978 437L995 482
+          Q768 444 525 506Q490 540 455 506Q212 444-15 482Z" fill="#ff5732"/>
+        {[false,true].map(left => (
+          <g transform={left ? "translate(980 0) scale(-1 1)" : undefined}>
+            <path d="M490 476Q690 395 971 447L953 373Q694 311 490 444Z" fill="#f2ca97" />
+            {range(7).map(i => (
+              <path d={`M490 ${460+2*i} Q693 ${305+12*i} ${953+2.5*i} ${383+9*i}`}
+                fill="none" stroke-width={i===1?4:2}/>
+            ))}
+            <use href="#folio" fill="#fff0cc" />
+            <path d="M490 126Q511 110 542 95L512 450L490 464Z" fill="url(#halftone)" stroke="none" />
+          </g>
+        ))}
+        <g fill="#2c183a" stroke="none">
+          <!-- Sea and space. A printed sun, a hand-cut whale and a strip of ocean. -->
+          <g class="paste" style="--delay:.65s">
+            <circle cx="243" cy="180" r="110" fill="#ff512b"/>
+            <path d="M123 191Q114 88 213 61M109 183Q106 122 150 83" stroke="#ff512b" stroke-width="4" fill="none"/>
+          </g>
+          <g class="paste" style="--delay:.91s">
+            <g transform="rotate(6 270 216)">
+              <image clip-path="url(#whale-cut)" href="/art/projects/breach.webp" x="69" y="54" width="412" height="268"/>
+              <path d="M236 299q32-11 79-9m14 2 57-5m-103 17 27-3m-148 3 39-5" fill="none" stroke="#fff0cc" stroke-width="3"/>
+            </g>
+            <g stroke="#2c183a" stroke-width="4" fill="none">
+              <path d="M339 249Q382 241 413 200M381 246L407 228M424 112l11-18M438 120l23-10M443 133l16 2"/>
+            </g>
+          </g>
+          <g class="paste" style="--delay:.78s">
+            <path d="M531 140L839 63L852 99L847 106L858 119L907 298L765 322L750 321L734 328L550 382Z"/>
+            <use href="#spark" x="810" y="250" fill="#fff1c4"/>
+            <use href="#spark" transform="translate(779 115) scale(.64)" fill="#fff1c4"/>
+            <use href="#spark" transform="translate(851 213) scale(.6)" fill="#ff6745"/>
+            <path d="M566 311L738 247L687 319L550 364Z" fill="#ff512b"/>
+          </g>
+          <g class="paste" style="--delay:1.05s">
+            <circle cx="637" cy="187" r="107" fill="#fff7e0"/>
+            <image clip-path="url(#earth-cut)" href="/art/projects/blue-marble.webp" x="524" y="74" width="226" height="226"/>
+            <path d="M520 228C509 273 731 177 737 118" fill="none" stroke="#ff6031" stroke-width="5"/>
+          </g>
+          <g class="paste" style="--delay:1.21s">
+            <g transform="translate(530 77) scale(.72) translate(-408 -590)">
+              <use href="#blast" stroke="#fff9df" stroke-width="16"/>
+              <image href="/art/projects/saturn-v.webp" width="1200" height="1494" clip-path="url(#rocket-cut)" class="rocket"/>
+            </g>
+          </g>
+          <g class="paste" style="--delay:1.34s">
+            <use href="#tape" transform="translate(53 305) rotate(-33)"/>
+            <use href="#tape" transform="translate(232 78) rotate(14) scale(.82)"/>
+          </g>
+          <g class="paste" style="--delay:1.54s">
+            <use href="#tape" transform="translate(781 49) rotate(20) scale(.84)"/>
+            <use href="#tape" transform="translate(806 315) rotate(-32)"/>
+          </g>
+          <g transform="translate(279 39) rotate(-10) scale(1.12)"><use class="seabird" href="#tern"/></g>
+          <g transform="translate(191 10) rotate(-26) scale(.69)"><use class="seabird far" href="#tern"/></g>
+        </g>
+      </g>
+      <path class="ribbon" d="M620 689Q692 743 655 910L627 879L572 909Q628 746 551 689Z"
+         fill="#ff5433" stroke-width="5"/>
+    </svg>
+  </div>
+)}
+
+<style>
+  .scope,.denim,.imprint {position:absolute;inset:0;pointer-events:none}
+  :global(#loggy) {background:#072933;color:#acffdb}
+  .scope {
+    background:linear-gradient(#aaffd815 1px,transparent 1px),
+               linear-gradient(90deg,#aaffd815 1px,transparent 1px);
+    background-size:6.25cqw 6.25cqw;
+    mask-image:linear-gradient(#000 0 66%,transparent 84%);
+  }
+  .logotype {position:absolute;top:6%;left:7%;font:700 min(18cqw,17svh)/1 monospace;letter-spacing:-.115em}
+  .scope svg {position:absolute;left:0;width:100%;height:61%;top:11%}
+
+  :global(#ashfront) {background:#19181d;color:#fff4df}
+  :global(#ashfront .colophon),:global(#loggy .colophon) {max-width:84%}
+  .denim {
+    background:repeating-linear-gradient(-53deg,#fff1db10 0 1px,transparent 1px 4px),
+               repeating-linear-gradient(25deg,#08090c77 0 1px,transparent 1px 3px);
+  }
+  .denim::before {
+    content:"";position:absolute;width:160%;left:-30%;height:38%;top:-18%;rotate:-19deg;
+    background:inherit;border-bottom:2px dashed #ab8962;
+    box-shadow:0 4px #151316,0 14px 0 -4px #413b38,0 19px 5px #09090b;
+  }
+  .denim svg {position:absolute;top:0;width:100%;height:67%;overflow:visible}
+  .tags,.back-tag {transform-origin:818px 275px;transform:rotate(-7deg)}
+  .back-tag {transform:rotate(-11deg)}
+
+  :global(#wynn-publishers) {
+    grid-column:1/-1;height:clamp(410px,47vw,87svh);background:#dfc5e8;color:#2c183a
+  }
+  .imprint-title {position:absolute;top:14%;left:3.8%;font:400 min(12vw,20svh)/.83 Georgia,serif;letter-spacing:-.08em}
+  .imprint-title i {font-size:.94em}
+  .volumes {position:absolute;right:0;top:6%;width:52%;height:92%;rotate:-4deg;overflow:visible}
+  .paste image:not(.rocket) {filter:contrast(1.25) saturate(1.3)}
+  .paste {transform-box:fill-box;transform-origin:center}
+  .seabird {transform-origin:40px 13px}
+  .ribbon {transform-origin:580px 689px}
+  @media(max-width:700px) {
+    :global(#wynn-publishers) {height:max(560px,144vw)}
+    .imprint-title {left:6%;top:6%;font-size:19.5vw}
+    .volumes {width:85%;top:29%;right:-2%;height:51%}
+  }
+  @media screen and (prefers-reduced-motion:no-preference) {
+    :global(.has-motion .poster:not(.in-view)) :is(.volumes,.trace,.target) {visibility:hidden}
+    :global(.poster.in-view) .trace {
+      stroke-dasharray:1;animation:plot .95s var(--delay) steps(20) backwards
+    }
+    :global(.poster.in-view) .target {animation:lock 1.28s steps(18) backwards}
+    :global(.poster.in-view) .tags {animation:pendulum 1.6s steps(7) backwards}
+    :global(.poster.in-view) .back-tag {animation:fan 1.4s .1s steps(5) backwards}
+    :global(.poster.in-view) .volume {animation:drop .46s var(--delay) steps(6) backwards}
+    :global(.poster.in-view) .open-book {animation:drop .46s .42s steps(6) backwards}
+    :global(.poster.in-view) .paste {animation:stick .32s var(--delay) steps(5) backwards}
+    :global(.poster.in-view) .seabird {animation:soar .86s 1.24s steps(10) backwards}
+    :global(.poster.in-view) .far {animation-delay:1.4s}
+    :global(.poster.in-view) .ribbon {animation:mark .56s .53s steps(8) backwards}
+  }
+  @keyframes plot {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+  @keyframes lock {
+    0%,62% {opacity:0;transform:translateX(-38%)}
+    67% {opacity:1}
+    81% {transform:translateX(3%)}
+    90% {transform:translateX(-1%)}
+    100% {transform:none}
+  }
+  @keyframes pendulum {
+    0% {transform:rotate(31deg)}
+    27% {transform:rotate(-18deg)}
+    55% {transform:rotate(1deg)}
+    80% {transform:rotate(-10deg)}
+    100% {transform:rotate(-7deg)}
+  }
+  @keyframes fan {
+    0% {transform:rotate(4deg)}
+    32% {transform:rotate(-15deg)}
+    60% {transform:rotate(-4deg)}
+    100% {transform:rotate(-11deg)}
+  }
+  @keyframes drop {
+    from {transform:translateY(-1100px)}
+    66% {transform:none}
+    83% {transform:translateY(-25px)}
+    to {transform:none}
+  }
+  @keyframes stick {
+    0% {opacity:0;transform:translate(25px,-50px) rotate(12deg) scale(1.34)}
+    24% {opacity:1}
+    78% {transform:rotate(-2deg) scale(.96)}
+    100% {transform:none}
+  }
+  @keyframes soar {from {transform:translate(-43px,148px) scale(.18);opacity:0} 49% {opacity:1}}
+  @keyframes mark {from {transform:scaleY(0)} 75% {transform:scaleY(1.07)} to {transform:scaleY(1)}}
+</style>

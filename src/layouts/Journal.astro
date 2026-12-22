@@ -1,0 +1,48 @@
+---
+import Favicon from "../components/Favicon.astro";
+import ShareMeta from "../components/ShareMeta.astro";
+import LinkCrew from "../components/LinkCrew.astro";
+import "../styles/reel.css";
+interface Props { title: string; description: string; date?: Date; draft?: boolean; art?: ImageMetadata; artAlt?: string }
+const { title, description, date, draft, art, artAlt } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title} · Robo House</title>
+    <ShareMeta {title} {description} {date} {art} {artAlt} />
+    {draft && <meta name="robots" content="noindex,nofollow"/>}
+    <Favicon />
+  </head>
+  <body class="journal">
+    <a class="skip-print" href={date ? "#post-body" : "#writing"}>Skip to writing</a>
+    <nav aria-label="Main" class:list={{overprint: !!date}}>
+      <a class="mark" href="/">robo house</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#about">About</a>
+      <a href="/blog/" aria-current={date ? undefined : "page"}>Blog</a>
+    </nav>
+    <main id="writing"><slot/></main>
+    <footer>
+      <a href="/#about">Robo House</a>
+      <a href="/#contact" data-crew>Get in touch</a>
+    </footer>
+    <LinkCrew />
+  </body>
+</html>
+<style>
+  .journal {min-height:100svh;display:flex;flex-direction:column}
+  main {flex:1}
+  nav,footer {padding:1.45rem 5vw;display:flex;align-items:center;gap:clamp(.9rem,2.5vw,3rem)}
+  nav a {font-size:clamp(.95rem,1.5vw,1.5rem)}
+  .overprint {position:absolute;inset:0 0 auto;z-index:1;color:var(--paper)}
+  .overprint a {text-shadow:0 1px 6px #0006}
+  nav a[aria-current] {text-decoration:underline;text-decoration-color:#ff4b21;text-underline-offset:.2em;text-decoration-thickness:.16em}
+  .mark {margin-right:auto;font:400 clamp(1.15rem,2.4vw,3rem)/1 "Archivo Black",sans-serif;letter-spacing:-.105em}
+  footer {background:var(--ink);color:var(--paper);justify-content:space-between;font-weight:bold;letter-spacing:-.04em;font-size:clamp(1rem,1.6vw,1.6rem)}
+  :global(.draft-flag) {color:#a42c0e;margin-left:.75em}
+  @media(max-width:360px) {nav {gap:.75rem} nav a {font-size:.85rem}}
+  @media print {.overprint {display:none}}
+</style>

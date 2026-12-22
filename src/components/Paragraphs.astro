@@ -1,0 +1,5 @@
+---
+interface Props { text: string }
+const paragraphs = Astro.props.text.trim().split(/\r?\n\s*\r?\n/);
+---
+{paragraphs.map(paragraph => <p>{paragraph}</p>)}

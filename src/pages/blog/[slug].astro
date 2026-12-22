@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import BlogArt from "../../components/BlogArt.astro";
+import Journal from "../../layouts/Journal.astro";
+import { getPosts, postDate } from "../../lib/blog";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, older: posts[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, older } = Astro.props;
+const { title, description, date, draft, art, artAlt } = post.data;
+const { Content } = await render(post);
+---
+<Journal {title} {description} {date} {draft} {art} {artAlt}>
+  <article>
+    <header>
+      <BlogArt data={post.data} cover/>
+      <h1>{title}</h1>
+      <div class="byline">
+        <span>Kevin Wynn</span>
+        <time datetime={date.toISOString().slice(0,10)}>{postDate(date)}</time>
+        {draft && <span class="draft-flag">Draft</span>}
+      </div>
+    </header>
+    <div class="body" id="post-body"><Content/></div>
+  </article>
+  <nav aria-label="Posts">
+    <a href="/blog/">← All posts</a>
+    {older && <a href={`/blog/${older.id}/`}>{older.data.title} →</a>}
+  </nav>
+</Journal>
+<style>
+  header {
+    position:relative;isolation:isolate;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:7rem 5vw max(6svh,2rem);color:var(--paper);background:var(--ink);
+  }
+  h1 {font:400 clamp(2.5rem,min(8.7vw,15.5svh),14rem)/.98 "Archivo Black",sans-serif;letter-spacing:-.062em;margin-left:-.04em;max-width:7.8em;text-wrap:balance;overflow-wrap:anywhere}
+  .byline {display:flex;flex-wrap:wrap;align-items:center;gap:.9em;font-size:clamp(1rem,1.48vw,1.55rem);font-weight:600;letter-spacing:-.03em;margin-top:clamp(1.4rem,4svh,3rem)}
+  time {border-left:2px solid var(--signal);padding-left:.9em}
+  .byline .draft-flag {background:var(--paper);padding:.12em .4em;margin:0}
+  .body {width:90%;max-width:35em;margin:clamp(2.5rem,6vw,6rem) auto;font-size:clamp(1.2rem,1.75vw,1.65rem);line-height:1.49;letter-spacing:-.023em;overflow-wrap:anywhere}
+  .body :global(* + *) {margin-top:1.1em}
+  .body :global(h2),.body :global(h3) {line-height:1.06;letter-spacing:-.058em;margin-top:1.6em}
+  .body :global(a) {text-decoration:underline;text-decoration-color:#f44a1c;text-underline-offset:.16em;text-decoration-thickness:.12em}
+  .body :global(img) {display:block;max-width:100%;height:auto}
+  .body :global(pre) {padding:1rem;overflow:auto;font-size:.8em}
+  .body :global(blockquote) {margin-inline:0;border-left:.25em solid var(--signal);padding-left:1em}
+  .body :global(hr) {width:3em;border:0;border-top:3px solid var(--signal);margin:2em 0}
+  nav {margin:0 5vw;display:flex;justify-content:space-between;gap:1.5em;padding:2em 0;border-top:1px solid}
+  nav a:first-child {flex:none}
+  nav a + a {text-align:right}
+  @media(max-aspect-ratio:1/1) {h1 {font-size:11.65vw}}
+  @media print {
+    header {min-height:0;background:none;color:var(--ink);padding:2rem 5vw}
+    header :global(.photograph) {display:none}
+    h1 {font-size:36pt}
+  }
+</style>

@@ -1,0 +1,147 @@
+#contact {
+  --postal-blue:#204bc1;
+  --scarlet:#ff5128;
+  --stock:#fcf1d7;
+  --rule:#a89e84;
+  background:var(--ink);
+}
+.postcard {
+  isolation:isolate;position:relative;overflow:clip;
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:clamp(35rem,49vw,82svh);
+  background:var(--stock);
+}
+.airmail {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--postal-blue);color:var(--stock);
+}
+.airmail::after {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;
+  background:url(/art/primer.webp) center/cover;mix-blend-mode:multiply;
+}
+.airmail h2 {
+  position:absolute;width:99%;left:-1%;top:0;rotate:-6deg;
+  font:400 1rem/1 "Archivo Black",sans-serif;
+}
+.airmail h2 svg {width:100%;display:block;overflow:visible;filter:drop-shadow(.25vw .45vw #101732)}
+.airmail text {letter-spacing:-.092em}
+.airmail .sun {
+  position:absolute;left:10%;bottom:-35%;width:83%;aspect-ratio:1;
+  background:#ffc326;border-radius:50%;
+}
+.airmail .sun::before {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(#812113 1px,transparent 1.3px) 0 0/5px 5px;
+  mask:linear-gradient(50deg,#000 34%,transparent 68%);
+}
+.airmail .flight {position:absolute;top:46%;width:100%}
+.courier {
+  position:absolute;z-index:1;bottom:-2%;width:48%;left:1.8%;
+  rotate:-9deg;pointer-events:none;
+}
+.courier img {display:block;width:100%;height:auto}
+.stationery {
+  position:relative;display:grid;align-content:center;min-width:0;
+  gap:clamp(2rem,3vw,4rem);padding:clamp(2.6rem,4.25vw,6rem) 5vw;
+}
+.stationery::before,.stationery::after {
+  content:"";position:absolute;left:0;right:0;height:clamp(9px,1.12vw,21px);
+  background:repeating-linear-gradient(-53deg,#ee4321 0 1.55em,transparent 1.55em 2.4em,var(--postal-blue) 2.4em 3.95em,transparent 3.95em 4.8em);
+  font-size:clamp(14px,1.55vw,32px);
+}
+.stationery::before {top:0}
+.stationery::after {bottom:0}
+.addressee {display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.recipient {
+  display:flex;align-items:baseline;gap:.28em;white-space:nowrap;
+  font:400 clamp(2.25rem,4.3vw,6.7rem)/1.1 Yellowtail,cursive;
+  color:#183c98;letter-spacing:-.042em;rotate:-4deg;margin-bottom:.19em;
+}
+.recipient span,.stationery label {
+  font:700 clamp(1rem,1.4vw,1.7rem)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:var(--ink);letter-spacing:-.035em;
+}
+.recipient span {rotate:4deg}
+.addressee a,.receipt button {
+  font-size:clamp(1rem,1.36vw,1.7rem);font-weight:500;letter-spacing:-.03em;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+}
+.postage-box {width:42%;flex:none;rotate:3deg}
+.write {position:relative;min-width:0}
+.stationery form:not([hidden]) {display:grid;gap:clamp(.9rem,1.55vw,2rem)}
+.stationery label {
+  display:flex;align-items:baseline;gap:.85em;
+  border-bottom:1px solid var(--rule);padding-bottom:.42em;
+}
+.stationery label.note {display:block;padding:0;border:0;margin-top:.42em}
+.stationery input,.stationery textarea {
+  display:block;min-width:0;flex:1;border:0;border-radius:0;margin:0;padding:0;
+  background:transparent;color:#163886;
+  font:500 clamp(1.13rem,1.58vw,2rem)/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.018em;
+}
+.stationery textarea {
+  --leading:1.88em;
+  line-height:var(--leading);width:100%;margin-top:.15em;
+  min-height:calc(3 * var(--leading));resize:vertical;
+  background:repeating-linear-gradient(transparent 0 calc(var(--leading) - 1px),var(--rule) calc(var(--leading) - 1px) var(--leading)) local;
+}
+.stationery :focus-visible {outline:2px solid var(--postal-blue);outline-offset:3px}
+.dispatch {display:flex;align-items:center;gap:1.5em;margin-top:.55em;min-height:3.25rem}
+.dispatch button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.8em;flex:none;
+  padding:.63em .94em;background:var(--scarlet);color:var(--ink);
+  border:2px solid var(--ink);border-radius:0;box-shadow:.18em .18em var(--ink);
+  font:400 clamp(1.13rem,1.7vw,2.2rem)/1.1 "Archivo Black",sans-serif;
+  letter-spacing:-.062em;cursor:pointer;rotate:-2deg;
+}
+.dispatch svg {width:2em;height:auto}
+.dispatch button:hover svg {transform:translate(8%,-5%) rotate(-8deg)}
+.dispatch button:active {translate:.14em .14em;box-shadow:none}
+.dispatch button:disabled {cursor:progress}
+.dispatch p {color:#6a4129;font-weight:500;font-size:clamp(.9rem,1.15vw,1.3rem);line-height:1.25}
+#contact[data-sent] form {visibility:hidden}
+.receipt {position:absolute;inset:0;align-content:center}
+.receipt:focus {outline:0}
+.receipt h3 {
+  font:400 clamp(3rem,6.2vw,9rem)/.96 "Archivo Black",sans-serif;
+  color:var(--postal-blue);letter-spacing:-.1em;margin:0 0 .35em -.05em;
+}
+.receipt p {font-size:clamp(1.15rem,1.8vw,2.6rem);letter-spacing:-.04em}
+.receipt button {font-family:inherit;background:none;border:0;padding:0;margin-top:2em;color:inherit;cursor:pointer}
+#contact nav {
+  display:flex;align-items:center;gap:3vw;padding:clamp(1.45rem,2.45vw,4rem) 5vw;
+  color:var(--paper);
+}
+#contact .wordmark {margin-right:auto;font:400 clamp(1.5rem,3.2vw,5rem)/1 "Archivo Black",sans-serif;letter-spacing:-.115em}
+#contact .wordmark:hover {text-decoration:none;color:var(--scarlet)}
+@media(max-width:820px) {
+  .postcard {grid-template-columns:1fr;min-height:0}
+  .airmail {height:35vw}
+  .airmail h2 {width:51%;top:10%;left:-.65%}
+  .airmail .flight {width:70%;left:29%;top:10%}
+  .airmail .trails {display:none}
+  .airmail .sun {width:37%;bottom:-29%;left:55%}
+  .courier {width:48%;top:1vw;left:51%;bottom:auto;rotate:-6deg}
+  .stationery {padding:2.1rem 6vw 2.55rem;gap:1.65rem}
+  .recipient {font-size:clamp(1.93rem,8.7vw,3.25rem)}
+  .postage-box {max-width:13rem}
+  .addressee a {font-size:clamp(.89rem,3.8vw,1.15rem)}
+  .dispatch {flex-wrap:wrap;gap:1rem}
+  .dispatch p:empty {display:none}
+  #contact nav {gap:4vw;flex-wrap:wrap}
+  #contact nav a:not(.wordmark) {font-size:clamp(.9rem,3vw,1.1rem)}
+  #contact .wordmark {font-size:5.5vw}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #contact[data-sent] .courier {animation:airlift .96s steps(12) forwards}
+  #contact[data-sent] .receipt {animation:receipt .25s .65s ease-out both}
+  #contact[data-sent] .sun {translate:0 12%;transition:translate .9s ease-out}
+  @keyframes airlift {
+    20% {transform:translate(-8%,6%) rotate(7deg)}
+    82% {transform:translate(110%,-75%) rotate(-14deg) scale(.34)}
+    100% {transform:translate(165%,-110%) rotate(-18deg) scale(.05);opacity:0}
+  }
+  @keyframes receipt {from {opacity:0;translate:0 12px}}
+}
+@media print {#contact .courier,#contact .airmail,#contact .write,#contact nav {display:none}}

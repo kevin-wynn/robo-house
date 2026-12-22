@@ -1,0 +1,65 @@
+@font-face { font-family:"Archivo Black"; src:url("/art/archivo.woff2") format("woff2"); font-display:swap }
+@font-face { font-family:Knewave; src:url("/art/knewave-latin.woff2") format("woff2"); font-display:swap }
+@font-face { font-family:Yellowtail; src:url("/art/script.woff2") format("woff2"); font-display:swap }
+:root {
+  --ink:#11100e;
+  --signal:#fa3618;
+  --paper:#f5f1e7;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-anchor:none;
+}
+*,*::before,*::after {box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ol {margin:0}
+a {color:inherit;text-decoration:none}
+nav a,.resume,.career header a {font-size:clamp(1rem,1.4vw,1.65rem);font-weight:700;letter-spacing:-.04em}
+a:hover {text-decoration:underline;text-underline-offset:.17em}
+:focus-visible {outline:3px solid var(--signal);outline-offset:.2em}
+::selection {background:var(--signal);color:#fff}
+.visually-hidden,.skip-print:not(:focus) {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+.skip-print:focus {position:fixed;z-index:10;top:1rem;left:1rem;padding:.5em;background:var(--ink);color:white}
+/* Reading copy stays at book size as the display type and art scale up. */
+.reading-copy {
+  min-width:0;
+  font-size:clamp(1.0625rem, .84rem + .56vw, 1.5rem);
+  line-height:1.42;
+  letter-spacing:-.023em;
+  overflow-wrap:anywhere;
+}
+.reading-copy p {max-width:54ch;text-wrap:pretty}
+.reading-copy p + p {margin-top:.75em}
+#opening {position:relative;z-index:3;pointer-events:none}
+.cover {position:relative;container-type:size;height:100svh;overflow:clip}
+.type-box {position:absolute;inset:0;background:var(--ink)}
+.type-box::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(#c4eff463,#c4eff463),url("/art/arch.webp") center / cover;
+  mask:url("/art/robo.svg") center top -2.22cqh/102.875% 52% no-repeat,
+       url("/art/house.svg") center top 51.22cqh/103.25% 51.67% no-repeat;
+}
+.stamp {
+  position:absolute;top:30.32%;left:84.7%;translate:-50% -50%;rotate:-13deg;
+  color:#ff331b;font:400 5.2vw/1.35 Yellowtail,cursive;
+  letter-spacing:-.045em;white-space:nowrap;
+  -webkit-text-stroke:.016em currentColor;
+  pointer-events:auto;
+}
+.stamp:hover {text-decoration:none;color:#ff5634}
+@media(max-aspect-ratio:4/5) {
+  .type-box::before {inset-block:14%;mask-position:center top -1.6cqh,center top 36.88cqh}
+  .stamp {top:35.83%;left:78%;font-size:8.3vw;rotate:-17deg}
+}
+.ink-film {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#opening.playing .cover {position:sticky;top:0}
+#opening.playing .type-box {visibility:hidden}
+#opening.playing .ink-film {opacity:1}
+#opening.playing {height:352svh;margin-bottom:-100svh}
+@media screen and (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+  #opening:not(.playing,.static) {height:252svh}
+  #opening:not(.playing) .cover {position:sticky;top:0}
+}
+.blog-print {display:block}
+.blog-print:hover {text-decoration:none}
+@media print {#opening,.skip-print {display:none}}

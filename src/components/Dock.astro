@@ -1,0 +1,59 @@
+<div class="boat" role="img" aria-label="A grumpy old fisherman reels in nothing but a fish skeleton.">
+  <div class="ocean">
+    <img src="/art/projects/dock-ink.webp" width="1254" height="1254" loading="lazy" alt="" />
+    <svg id="catch" viewBox="0 0 1254 1254" aria-hidden="true">
+      <defs>
+        <path id="bamboo" d="M701 443 Q833 228 995 213 Q1027 210 1051 218 L1047 229 Q1014 221 974 232 Q837 269 717 450Z"/>
+        <g id="guide" fill="none">
+          <path d="M-7-11 L-6 6 C-7 24 14 24 11 7 L7-13" stroke="#101b21" stroke-width="12"/>
+          <path d="M-7-11 L-6 6 C-7 24 14 24 11 7 L7-13" stroke="#f9da9d" stroke-width="5"/>
+          <path d="M-8 -9 H9 M-8 -17 H9" stroke="#e94a1c" stroke-width="6"/>
+        </g>
+        <clipPath id="surface"><path d="M840 100 H1254 V761 Q1130 787 840 754 Z"/></clipPath>
+      </defs>
+
+      <!-- Independent ink layers. Only the rod and tackle pivot. -->
+      <g id="lift" stroke-linejoin="round">
+        <use href="#bamboo" fill="#111d24" stroke="#ffe3ad" stroke-width="11" />
+        <use href="#bamboo" fill="#111d24" stroke="#111d24" stroke-width="4"/>
+        <path d="M726 413 Q824 278 923 244 M944 236 Q1001 213 1046 222" stroke="#f3c788" stroke-width="3" fill="none"/>
+        <path d="M751 424 Q816 319 912 266 L1016 233 L1041 222" stroke="#f1ce96" stroke-width="1.8" fill="none"/>
+        <use href="#guide" transform="translate(742 414) rotate(-55)"/>
+        <use href="#guide" transform="translate(819 323) rotate(-42) scale(.86)"/>
+        <use href="#guide" transform="translate(907 259) rotate(-26) scale(.77)"/>
+        <use href="#guide" transform="translate(1013 228) scale(.64)"/>
+      </g>
+      <line id="leader" x1="1040" y1="222" x2="1123" y2="745" stroke="#ffe5b8" stroke-width="3.4" />
+      <ellipse id="ring" cx="1122" cy="764" rx="88" ry="23" stroke="#e9f5d9" stroke-width="4" fill="none" stroke-dasharray="49 17 137 16 44 12"/>
+      <g clip-path="url(#surface)">
+        <g id="float" transform="translate(1123 745)">
+          <path d="M0 18 L0 75 q0 12 10 8" stroke="#fff0cf" fill="none" stroke-width="3.3"/>
+          <g fill="#f45122" stroke="#0c1921" stroke-width="5">
+            <path d="M-8-21 V-36 H8 V-21" />
+            <circle r="27" fill="#f8dfaa"/>
+            <path d="M-27-3 A27 27 0 0 1 27-3 Q-1 9 -27-3Z"/>
+            <path d="M-15-9Q-10-17-5-17" stroke="#ffe3ac" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="bones">
+            <image href="/art/projects/sardine-ink.webp" x="-128" y="62" width="252" height="378"/>
+          </g>
+        </g>
+      </g>
+      <g id="splash" transform="scale(0)" fill="#f7e7ca">
+        <path d="M-133 0 Q-72 -1 -163 -92 L-77 -46 L-96 -167 Q-36 -10 1 -10 L66 -143 L53 -70 L157 -122 L88 -31 L128 0 Q39 30 -133 0"/>
+        <path fill="#88c1bc" d="M-83 4 L-147 -58 L-65 -17 L-77 -76 L0 -5 L76 -85 L35 -23 L123 -66 L79 4 L-10 16Z"/>
+      </g>
+      <g id="spray" fill="#fff0d1">
+        {[-72,-45,-23,12,30,53,74].map(angle => (
+          <path data-angle={angle} d="M0 0 C-50 -92 31 -74 0 0"/>
+        ))}
+      </g>
+      <path id="drip" opacity="0" fill="#fff0d1" d="M0 0 C-3 15 -22 36 0 37 C21 34 4 19 0 0"/>
+    </svg>
+  </div>
+</div>
+<script>
+  import { cast } from "../lib/catch";
+  const stop = cast(document.querySelector<SVGSVGElement>("#catch")!);
+  if (import.meta.hot) import.meta.hot.dispose(stop);
+</script>

@@ -1,0 +1,101 @@
+{
+  "augment": {
+    "company": "Augment Code / Harness",
+    "companyLogoUrl": "/art/harness.svg",
+    "title": "Staff Software Engineer II",
+    "dates": "July 2026 - Present",
+    "header": "Building AI Tools for Enterprise Teams",
+    "content": "Augment was acquired by Harness, I was part of that package.\n\nSo now I'm helping to build out Cosmos, an AI platform for enterprise teams. I work on the backend and frontend of the platform, coming in hot from the Billing, Integrations, and Governance team waddup!",
+    "link": "https://harness.io"
+  },
+  "cloudflare": {
+    "company": "Cloudflare",
+    "companyLogoUrl": "/art/cloudflare.png",
+    "title": "Senior Systems Engineer, Billing Platform, Marketing Engineering",
+    "dates": "July 2021 - May 2026",
+    "header": "Billing and Marketing Engineering baby that's what I do?",
+    "content": "I worked on how customers manage their subscriptions, upgrades, downgrades, cancelations, you name it.\n\nOn the Marketing Engineering side, I rebuilt the Cloudflare blog and the tools the team used to ship the website.",
+    "link": "https://www.cloudflare.com/"
+  },
+  "cotu": {
+    "company": "Cotu.tv",
+    "companyLogoUrl": "",
+    "title": "Freelance Infrastructure Contract",
+    "dates": "2022 - 2023",
+    "header": "Best damn crew a guy could ask for",
+    "content": "I helped move Cotu's apps from DigitalOcean to Kubernetes on AWS. I also automated builds, deployments and certificate renewals for the team.\n\nRIP Cotu.tv, it was a fun ride. I really do miss working with this team.",
+    "link": "https://cotu.tv"
+  },
+  "starship": {
+    "company": "StarshipHSA",
+    "companyLogoUrl": "/art/employers/starship.jpg",
+    "title": "Senior Software Engineer, Infrastructure",
+    "dates": "July 2020 - July 2021",
+    "header": "Sometimes this one feels like a fever dream",
+    "content": "I worked on the AWS infrastructure behind Starship and built the React Native screens people used to get started and invest their HSA funds. I also built this sweet confetti animation for whne people finished linking accounts, signing up, investing, etc. All before AI, man. It was sick.\n\nBut now AI could do it better in like 5 seconds so whatever. I think these guys got bought out by Optum Bank so I'll link that I guess /shrug.",
+    "link": "https://www.optumbank.com/"
+  },
+  "kazoo": {
+    "company": "YouEarnedIt / Kazoo / WorkTango",
+    "companyLogoUrl": "/art/employers/youearnedit.svg",
+    "title": "Senior Software Engineer, SRE",
+    "dates": "September 2018 - July 2020",
+    "header": "Riding the transformations, man",
+    "content": "I started with YouEarnedIt. I got hired on as a senior software engineer and flew back to Austin, TX one of the greatest cities in America. Not too long after I got there we changed the name over to Kazoo... which was interesting...\n\nThey used to say things like \"Oh just Kazoo me\" which didn't sound sexual at all...\n\nWas working there for a year before I got roped into joining the SRE team. By roped into I mean I heavily sought that out cause building out infrastructure level stuff was hella skrilla.\n\nI led the move from separate Heroku and AWS setups to one Kubernetes cluster on Google Cloud.\n\nThe company is now WorkTango. So... Go you guys.",
+    "link": "https://www.worktango.com/"
+  },
+  "homeadvisor": {
+    "company": "HomeAdvisor",
+    "companyLogoUrl": "/art/employers/homeadvisor.svg",
+    "title": "Software Engineer",
+    "dates": "November 2017 - September 2018",
+    "header": "Vue? Seems Colorado loves it",
+    "content": "I rebuilt the forms homeowners used to describe their projects, moving the whole interview from a custom framework to React.\n\nNot really much else to say about this one. I wanted to give Colorado a try and turns out it wasn't for me so... Back to Austin I went!",
+    "link": "https://www.homeadvisor.com/"
+  },
+  "outboundengine": {
+    "company": "OutboundEngine",
+    "companyLogoUrl": "/art/employers/outboundengine.svg",
+    "title": "Software Engineer",
+    "dates": "April 2014 - November 2017",
+    "header": "Where I got my start holy hell this one...",
+    "content": "I started in web design and moved into engineering. I built landing pages that filled in the details from each customer’s profile.\n\nThat's what AI gave me to summarize it up here but damn let me elaborate! This was back in the good ole days, man. I was young and REAL interested in shit. I was designing non-freaking-stop and it ended up getting me pretty far ahead of everyone else programming. So. Well. I started programming too!\n\nThis crew and I have stuck together through thick and thin though. I joined them all later at Cloudflare and we have been constantly tearing and shredding it up. This crew will be my live and die crew. They were at my wedding. They've seen my worste and they've seen my best. I am all for these fellahs.",
+    "link": "https://www.outboundengine.com/"
+  },
+  "atomic": {
+    "company": "Atomic Design And Consulting",
+    "companyLogoUrl": "/art/employers/atomic.png",
+    "title": "Software Engineer",
+    "dates": "January 2013 - April 2014",
+    "header": "This one felt illegal",
+    "content": "I dunno why. But it did. I was basically just taking Wordpress themes and bashing them into shape to fit a clients needs. It was not performant. It was HORRIBLE code. It was rushed and ugly. But somehow we all got paid so we just kept going it...\n\nBut those were the early days I guess?",
+    "link": "https://www.atomicdc.com/"
+  },
+  "rebutton": {
+    "company": "Rebutton.tv",
+    "companyLogoUrl": "",
+    "title": "Software Engineer, Photographer",
+    "dates": "October 2012 - January 2013",
+    "header": "Taking pics while learning to code ya'know",
+    "content": "Yooooo this was like, my freakin start. I was travling a LOT. I was taking pictures on cruise ships in the Carribean, I was getting escorted by personal bodygaurds through hot ass Mexican zones. I was getting sweetened on by some Cancun hotels one after another just snapping pictures and, well, quite honestly, partying a bit hard. I was in Las Vegas with Red Bull for a bit taking pictures of some dune buggies. It was a wild ride. And during all the hotel time and airports and flights. I was learning to code. And that's what got me where I am now...\n\nIronically not writing any code anymore and just letting AI do that work...",
+    "link": ""
+  },
+  "fastsigns": {
+    "company": "FASTSIGNS",
+    "companyLogoUrl": "/art/employers/fastsigns.svg",
+    "title": "Graphic Designer",
+    "dates": "July 2011 - October 2012",
+    "header": "Plottin and printin",
+    "content": "Lmao hell yeah brother. I was sliging vectors left and right and printing on 10ft flatbed printers. Billboards, wall signage, boat decals, plottin an printin.",
+    "link": ""
+  },
+  "central-214": {
+    "company": "Central 214",
+    "companyLogoUrl": "",
+    "title": "Lead Cook, Sous Chef",
+    "dates": "September 2009 - July 2011",
+    "header": "Culinary school was a trip",
+    "content": "Yeah I still hold this to a high regard. I was so romantic with food man. I was in that shit. DEEP. I was living at the hotel waking up at 5-6am and cooking and drinkin and getting outta there at 2am and keeping on. Burning the candle at every end I could squeeze out of myself. But damn it took its toll...\n\nOne day I'll return to food... but not yet. Not today. The black rabbit comes for us all.",
+    "link": ""
+  }
+}

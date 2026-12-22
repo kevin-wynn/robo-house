@@ -1,0 +1,186 @@
+{
+  "features": {
+    "badcatch": {
+      "header": "Bad Catch",
+      "content": "My web design and development studio in Waco, Texas.",
+      "status": "Independent studio",
+      "link": "https://badcatch.com/"
+    },
+    "backbar": {
+      "header": "Backbar",
+      "content": "A self-hosted cocktail library, bottle inventory and drinks planner.",
+      "status": "In development",
+      "link": "https://thebackbar.app/"
+    },
+    "cadiv": {
+      "header": "Cadiv",
+      "content": "Training logs, ride analysis and coaching for cyclists who want to own their data.",
+      "status": "Self-hosted",
+      "link": "https://cadiv.cc/"
+    },
+    "blackwell": {
+      "header": "Blackwell",
+      "content": "A local controller for lights, radios and audio. Talk to it or use the touchscreen.",
+      "status": "In development",
+      "link": ""
+    },
+    "grackle": {
+      "header": "Grackle Magazine",
+      "content": "An independent magazine covering Waco’s music, food and culture. Astro for readers, React for writers.",
+      "status": "Prelaunch",
+      "link": "https://gracklemag.com/"
+    },
+    "lisq": {
+      "header": "LISQ",
+      "content": "Lists, nested tasks and rich-text notes. One SQLite file.",
+      "status": "Self-hosted",
+      "link": "https://lisq.io/"
+    },
+    "wynn-natural-museum": {
+      "header": "Wynn Natural Museum",
+      "content": "A digital catalog for my collection of natural history specimens and field finds.",
+      "status": "In development",
+      "link": ""
+    },
+    "plate-waco": {
+      "header": "Plate Waco",
+      "content": "A site for Waco families to sign up for a weekly meal service.",
+      "status": "Prelaunch",
+      "link": "https://platewaco.com/"
+    },
+    "loggy": {
+      "header": "Loggy",
+      "content": "One place to search logs, trace requests and check uptime.",
+      "status": "Retired",
+      "link": "https://loggy.dev/"
+    },
+    "ashfront": {
+      "header": "Ashfront",
+      "content": "My clothing line. I designed the identity, storefront and first collection campaign.",
+      "status": "Retired",
+      "link": ""
+    },
+    "wynn-publishers": {
+      "header": "Wynn Publishers",
+      "content": "An independent imprint for books, zines and short works.",
+      "status": "Prelaunch",
+      "link": "https://wynnpublishers.com/"
+    },
+    "defense-of-the-ages": {
+      "header": "Defense of the Ages",
+      "content": "Defend one settlement from the Stone Age into the future.",
+      "status": "Private playtest",
+      "link": ""
+    },
+    "drowned-meridian": {
+      "header": "The Drowned Meridian",
+      "content": "Explore a cliffside town in a coastal RPG with turn-based combat.",
+      "status": "Prototype",
+      "link": ""
+    }
+  },
+  "archive": {
+    "disco": {
+      "header": "Disco",
+      "content": "A catalog for physical music collections with Discogs lookup and a wish list.",
+      "status": "Public code",
+      "link": ""
+    },
+    "avnav": {
+      "header": "AVNav",
+      "content": "Custom marine dashboards for Lake Waco and a virtual boat I built to test the charts and instruments.",
+      "status": "Public fork",
+      "link": ""
+    },
+    "unlisted": {
+      "header": "Unlisted",
+      "content": "Tools for importing, comparing and exporting directories of data brokers.",
+      "status": "Public code",
+      "link": ""
+    },
+    "grupo": {
+      "header": "Grupo",
+      "content": "A service that deploys static sites from GitHub to your own hardware.",
+      "status": "Public code",
+      "link": ""
+    },
+    "envelopes": {
+      "header": "Envelopes",
+      "content": "An envelope budgeting app you can run on your own server.",
+      "status": "Public code",
+      "link": ""
+    },
+    "daily-paper": {
+      "header": "The Daily Paper",
+      "content": "A personal newspaper assembled from RSS feeds.",
+      "status": "On hold",
+      "link": ""
+    },
+    "the-kevin-wynn": {
+      "header": "The Kevin Wynn",
+      "content": "A quarterly for essays and photographs, with its own publishing and subscriber tools.",
+      "status": "Draft",
+      "link": ""
+    },
+    "kevo": {
+      "header": "Kevo",
+      "content": "A household dashboard for calendars, weather and home server updates.",
+      "status": "In development",
+      "link": ""
+    },
+    "garage-studio": {
+      "header": "Garage Studio",
+      "content": "Plans for a workshop and music space with voice controls.",
+      "status": "Plans",
+      "link": ""
+    },
+    "second-brain": {
+      "header": "Second Brain",
+      "content": "A personal Markdown notebook for organizing research and ideas.",
+      "status": "Notebook",
+      "link": ""
+    },
+    "wynn.media": {
+      "header": "Wynn Media",
+      "content": "A first page for the media site.",
+      "status": "Holding page",
+      "link": "https://wynn.media/"
+    },
+    "wynn-contractors": {
+      "header": "Wynn Contractors",
+      "content": "A proposed website for a general contracting business.",
+      "status": "Concept",
+      "link": ""
+    },
+    "tagumo": {
+      "header": "Tagumo",
+      "content": "QR labels that tell you what’s inside a storage box.",
+      "status": "Concept",
+      "link": ""
+    },
+    "kiddos": {
+      "header": "kiddOS",
+      "content": "An operating system designed around how kids use a computer.",
+      "status": "Concept",
+      "link": ""
+    },
+    "kubernetes-cluster": {
+      "header": "Kubernetes Cluster",
+      "content": "A place to keep cluster configuration together.",
+      "status": "Planning",
+      "link": ""
+    },
+    "kevin-wynn": {
+      "header": "Kevin Wynn on GitHub",
+      "content": "An introduction to my public projects and the tools I use.",
+      "status": "Profile",
+      "link": "https://github.com/kevin-wynn"
+    },
+    "robo-house": {
+      "header": "Robo House",
+      "content": "My portfolio, built with Astro, React and Three.js.",
+      "status": "This site",
+      "link": "https://robo-house.com/"
+    }
+  }
+}

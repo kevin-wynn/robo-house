@@ -1,0 +1,40 @@
+---
+import { getImage } from "astro:assets";
+import cover from "../assets/robo-house.png";
+
+interface Props {
+  title: string;
+  description: string;
+  date?: Date;
+  art?: ImageMetadata;
+  artAlt?: string;
+}
+
+const { title, description, date, art, artAlt } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+// Give crawlers a static PNG or JPEG, independent of the interactive cover.
+const { width, height } = cover;
+const image = art
+  ? await getImage({ src: art, width, height, fit: "cover", format: "jpg", quality: 86 })
+  : cover;
+const imageUrl = new URL(image.src, Astro.site);
+const alt = art ? artAlt || title : "A flaming eyeball sticker over black Robo House lettering on yellow.";
+---
+<link rel="canonical" href={url} />
+<meta name="description" content={description} />
+<meta property="og:site_name" content="Robo House" />
+<meta property="og:type" content={date ? "article" : "website"} />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:type" content={art ? "image/jpeg" : "image/png"} />
+<meta property="og:image:width" content={String(width)} />
+<meta property="og:image:height" content={String(height)} />
+<meta property="og:image:alt" content={alt} />
+{date && <meta property="article:published_time" content={date.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={alt} />

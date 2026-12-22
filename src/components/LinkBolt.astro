@@ -1,0 +1,20 @@
+<svg viewBox="0 0 64 64" aria-hidden="true" stroke="#151219" stroke-linejoin="round" stroke-width="4">
+  <path class="bolt" fill="#ffd044" d="M30 4H55L36 25 53 23 14 60 25 35 9 37Z"/>
+  <path class="sparks" d="M8 51 3 47M25 58 33 56M5 57 2 60" stroke-linecap="round" opacity="0"/>
+</svg>
+<style>
+  @media (prefers-reduced-motion:no-preference) {
+    .bolt {animation:strike 6s steps(3) infinite}
+    .sparks {transform-origin:14px 60px;animation:spark 6s steps(3) infinite}
+    @keyframes strike {
+      0%,24%,30%,36%,100% {transform:none;fill:#ffd044}
+      28% {transform:translate(4px,-6px);fill:#fff2cf}
+      31% {transform:translate(-1px,1px);fill:#ff501b}
+    }
+    @keyframes spark {
+      0%,29% {transform:scale(.4);opacity:0}
+      30%,32% {transform:scale(1);opacity:1}
+      35%,100% {transform:scale(1.25);opacity:0}
+    }
+  }
+</style>

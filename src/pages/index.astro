@@ -1,164 +1,72 @@
 ---
-import About from "../components/About.astro";
-import Nav from "../components/Nav.astro";
-import Rides from "../components/Rides.astro";
-import ProjectShowcase from "../components/ProjectShowcase.astro";
-import Base from "../layouts/Base.astro";
+import Favicon from "../components/Favicon.astro";
+import ShareMeta from "../components/ShareMeta.astro";
+import LinkCrew from "../components/LinkCrew.astro";
+import PortfolioPrints from "../components/PortfolioPrints.astro";
+import Experience from "../components/Experience.astro";
+import Hobbies from "../components/Hobbies.astro";
+import Portrait from "../components/Portrait.astro";
+import BlogPrint from "../components/BlogPrint.astro";
+import Blogroll from "../components/Blogroll.astro";
+import Postcard from "../components/Postcard.astro";
+import ScrollPrint from "../components/ScrollPrint";
+import { email } from "../lib/projects";
+import { experience } from "../lib/experience";
+import { getPosts } from "../lib/blog";
+import "../styles/reel.css";
 
-// Eric Ward, Unsplash (R4lFk-d37ng).
-const heroPhoto = "https://images.unsplash.com/photo-1499365265913-51eac7765412";
-const heroImage = (width: number) => `${heroPhoto}?auto=format&fit=max&w=${width}&q=78`;
-const heroSrcset = [640, 960, 1440, 1920, 2560]
-  .map((width) => `${heroImage(width)} ${width}w`)
-  .join(", ");
-
-const projects = [
-  {
-    title: "Blackwell",
-    status: "In development",
-    photo: "photo-1743485753877-73c72f558cf0",
-    credit: "https://unsplash.com/photos/vintage-radio-equipment-sits-on-a-desk-MGnisVV4fbY",
-    position: "center 53%",
-    description: "A local home control system I’m building for my touchscreen, radios, and smart devices.",
-  },
-  {
-    link: "https://platewaco.com",
-    title: "Plate Waco",
-    photo: "photo-1543352632-5a4b24e4d2a6",
-    credit: "https://unsplash.com/photos/meal-prep-containers-with-healthy-food-lMcRyBx4G50",
-    position: "center 55%",
-    action: "Visit Plate Waco",
-    description: "Weekly family meals made and delivered in the Waco area.",
-  },
-  {
-    link: "http://wynnnaturalmuseum.com/",
-    title: "Wynn Natural Museum",
-    photo: "photo-1730454978813-7064ddca416d",
-    credit: "https://unsplash.com/photos/a-close-up-of-a-shell-with-a-spiral-design-NzXFLzFwCzk",
-    position: "center 52%",
-    action: "Visit the museum site",
-    description: "A home collection of natural history specimens and the things I find in the field.",
-    status: "Coming soon",
-  },
-  {
-    link: "https://wynnpublishers.com",
-    title: "Wynn Publishers",
-    photo: "photo-1560091549-c6c2e6fdce59",
-    credit: "https://unsplash.com/photos/typewriter-with-paper-displaying-write-something-text-BTQqjShopxw",
-    position: "center 52%",
-    action: "Visit Wynn Publishers",
-    description: "An independent publishing project for books, zines, and other printed work.",
-  },
-  {
-    link: "https://gracklemag.com",
-    title: "Grackle",
-    photo: "photo-1552879426-64db141e378e",
-    credit: "https://unsplash.com/photos/stacks-of-books-and-magazines-ZIeiGUDeKWk",
-    position: "center 52%",
-    action: "Visit Grackle",
-    description: "An independent magazine about food, music, art, and the people behind them in Waco.",
-  },
-  {
-    link: "https://badcatch.com",
-    title: "Bad Catch",
-    photo: "photo-1587355760421-b9de3226a046",
-    credit: "https://unsplash.com/photos/man-designing-wireframes-at-desk-with-laptop-pqzRfBhd9r0",
-    position: "center 52%",
-    action: "Visit Bad Catch",
-    description: "My web agency.",
-  },
-  {
-    link: "https://cadiv.cc",
-    title: "Cadiv",
-    photo: "photo-1792156777087-c22602589f4b",
-    credit: "https://unsplash.com/photos/cyclists-riding-on-rural-road-G4zKRSLaiuA",
-    position: "center 53%",
-    action: "Visit Cadiv",
-    description: "A self-hosted tool for tracking rides and training.",
-  },
-  {
-    link: "https://lisq.io",
-    title: "Lisq",
-    photo: "photo-1768055104910-8c8d213835fb",
-    credit: "https://unsplash.com/photos/hand-writing-a-checklist-in-a-notebook-TB7aNN4blTQ",
-    position: "center 50%",
-    action: "Visit Lisq",
-    description: "A self-hosted app for keeping lists.",
-  },
-  {
-    link: "https://loggy.dev",
-    title: "Loggy",
-    photo: "photo-1564457461758-8ff96e439e83",
-    credit: "https://unsplash.com/photos/server-room-with-network-cabinets-aWslrFhs1w4",
-    position: "center 52%",
-    action: "Visit Loggy",
-    description: "A past project for bringing logs, metrics, traces, feature flags, and alerts together.",
-  },
-  {
-    title: "Ashfront",
-    photo: "photo-1773525912465-47cf1050dd47",
-    credit: "https://unsplash.com/photos/t-shirts-hanging-on-a-rack-in-a-store-wWCVJ4dTZpg",
-    position: "center 47%",
-    description: "My former print-on-demand clothing project.",
-    status: "Retired",
-  },
-];
+const url = new URL("/", Astro.site);
+const latest = (await getPosts()).slice(0,3);
+const description = "I shot photos for a newspaper. Then I was a chef. Now I write code. So naturally, I’m starting a magazine.";
+const profile = {
+  "@context": "https://schema.org", "@type": "Person",
+  name: "Kevin Wynn", url, email: "mailto:" + email,
+  sameAs: ["https://github.com/kevin-wynn"],
+  worksFor: experience[0] && { "@type": "Organization", name: experience[0].company },
+};
 ---
-
-<Base
-  title="Robo House | Kevin Wynn"
-  description="Kevin Wynn’s personal site in Waco, Texas. Independent projects, music, and notes from the bike."
->
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <Nav />
-
-  <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="page-title">
-      <img
-        class="hero-photo"
-        src={heroImage(1440)}
-        srcset={heroSrcset}
-        sizes="100vw"
-        alt=""
-        fetchpriority="high"
-      />
-      <div class="hero-copy shell">
-        <p class="label hero-byline">Kevin Wynn</p>
-        <h1 id="page-title">Robo House</h1>
-        <p class="hero-intro">
-          I’m Kevin, a software engineer in Waco, Texas. This is where I keep
-          the things I make and a few things I enjoy.
-        </p>
-        <a class="text-link hero-link" href="#work">
-          Browse the projects <span aria-hidden="true">↓</span>
-        </a>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Robo House</title>
+    <ShareMeta title="Robo House by Kevin Wynn" {description} />
+    <meta name="theme-color" content="#11100e" />
+    <Favicon />
+    <link rel="preload" as="image" href="/art/arch.webp" />
+    <link rel="preload" as="font" type="font/woff2" href="/art/script.woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(profile).replace(/</g, "\\u003c")} />
+  </head>
+  <body id="top">
+    <a class="skip-print" href="#experience">Skip to experience</a>
+    <a class="skip-print" href="#projects">Skip to projects</a>
+    <a class="skip-print" href="/blog/">Blog</a>
+    <a class="skip-print" href="#contact">Skip to contact</a>
+    <main id="portfolio">
+      <div id="opening">
+        <div class="cover">
+          <h1 class="visually-hidden">Robo House</h1>
+          <div class="type-box" aria-hidden="true"></div>
+          <ScrollPrint client:load />
+          <a href="#about" class="stamp">lets get goin'</a>
+        </div>
       </div>
-      <div class="hero-credit shell">
-        <a href="https://unsplash.com/photos/two-white-yachts-on-body-of-water-R4lFk-d37ng">Photo by Eric Ward on Unsplash</a>
-      </div>
-    </section>
-
-    <section id="work" class="section shell" aria-labelledby="work-title">
-      <div class="section-heading">
-        <h2 id="work-title">Selected projects</h2>
-      </div>
-      <ProjectShowcase projects={projects} />
-    </section>
-
-    <About />
-    <Rides />
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>
-        <a class="footer-name" href="#top">Robo House</a>
-        <p>© {new Date().getFullYear()} Kevin Wynn</p>
-      </div>
-      <nav class="footer-links" aria-label="Contact">
-        <a href="https://github.com/kevin-wynn" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="mailto:kevin@robo-house.com">Email</a>
-      </nav>
-    </div>
-  </footer>
-</Base>
+      <Portrait />
+      <Experience />
+      <PortfolioPrints />
+      <Hobbies />
+      {latest.length > 0 && <section id="blog" aria-label="Blog">
+        <a class="blog-print" href="/blog/" aria-label="Read the blog"><BlogPrint home/></a>
+        <Blogroll posts={latest} home/>
+      </section>}
+    </main>
+    <Postcard />
+    <LinkCrew />
+    <script>
+      import { play } from "../lib/choreography";
+      const stop = play();
+      if (import.meta.hot) import.meta.hot.dispose(stop);
+    </script>
+  </body>
+</html>

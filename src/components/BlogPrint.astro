@@ -1,0 +1,39 @@
+---
+interface Props { home?: boolean }
+const { home } = Astro.props;
+const Heading = home ? "h2" : "h1";
+---
+<div class="print" data-print>
+  <Heading>blog</Heading>
+  <div class="dots" aria-hidden="true"></div>
+  <img src="/art/typewriter.webp" alt="" width="1260" height="840" loading={home ? "lazy" : "eager"} />
+</div>
+<style>
+  .print {position:relative;isolation:isolate;height:32vw;overflow:hidden;background:#ffbe26;color:#141311}
+  h1,h2 {
+    position:absolute;top:-.06em;left:-.064em;rotate:-5deg;
+    font:400 34vw/.92 "Archivo Black",sans-serif;letter-spacing:-.132em;
+    translate:0 calc(12% * var(--move,0));
+  }
+  .dots {
+    position:absolute;inset:-20% -9% -30% 69%;rotate:14deg;
+    background:radial-gradient(circle,#491b0d 1.3px,transparent 1.6px) 0 0 / 7px 7px;
+    clip-path:polygon(0 0,100% 0,100% 100%,12% 100%);opacity:.54
+  }
+  img {position:absolute;width:47%;height:auto;right:-3%;top:7%;rotate:6deg;translate:0 calc(-14% * var(--move,0))}
+  @media(max-width:660px) {
+    .print {height:57vw}
+    h1,h2 {font-size:47vw;left:-.04em;top:-.046em}
+    img {width:53%;top:42%}
+    .dots {left:78%}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :global(.has-motion) .print:global(.in-view) img, :global(.journal) .print img {
+      animation:stamp .48s steps(6) both
+    }
+    @keyframes stamp {
+      from {transform:translate(32%,18%) rotate(15deg)}
+      70% {transform:translate(-3%,-2%) rotate(-4deg)}
+    }
+  }
+</style>

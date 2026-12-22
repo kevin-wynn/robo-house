@@ -1,0 +1,175 @@
+/* Each print occupies a piece of the same continuous sheet. */
+.project-head {height:30vw;position:relative;background:var(--paper);overflow:hidden}
+.project-head h2 {
+  position:absolute;inset:4% -3% 1%;rotate:-5.5deg;
+  background:#f9401a url("/art/tangerine.webp") center/cover;
+  mask:url("/art/projects.svg") center/100% 100% no-repeat;
+  translate:0 calc(var(--move,0) * -10%);
+}
+.features {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.poster {
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;
+  height:clamp(380px,43vw,86svh);
+  color:var(--paper);background:var(--ink);
+}
+.poster img {display:block}
+.poster > [aria-hidden],.poster > img {position:absolute}
+.poster .colophon {
+  position:absolute;left:4vw;bottom:3.8vw;max-width:min(29em,34vw);
+  color:inherit;font-size:clamp(1rem,min(1.65vw,3.5svh),2.4rem);font-weight:500;letter-spacing:-.035em;line-height:1.19;text-wrap:pretty
+}
+.poster .label {display:flex;align-items:baseline;flex-wrap:wrap;gap:.25em 1em;letter-spacing:-.025em;margin-bottom:.48em}
+.poster .label h2 {font-size:1.06em;line-height:1.07;letter-spacing:-.05em;overflow-wrap:anywhere}
+.poster .label > span {font-size:.76em;font-weight:500}
+.site-link {display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.14em}
+.site-link:hover {text-decoration-thickness:.13em}
+.site-link:focus-visible {outline-color:currentColor}
+.index article.current:has(a) h2 {text-decoration:none}
+.index article.current a {text-decoration-color:#fa5222}
+#badcatch,#lisq,#grackle {grid-column:1/-1;height:clamp(440px,54vw,91svh)}
+/* Bad Catch */
+#badcatch {color:#eedebb;background:#102629;height:max(440px,54vw)}
+.boat {position:absolute;inset:0 0 0 40%;overflow:hidden;container-type:size}
+.ocean {position:absolute;width:max(100%,100cqh);aspect-ratio:1;left:50%;top:13%;translate:-50% -13%;pointer-events:none}
+.ocean > * {position:absolute;inset:0;width:100%;height:100%}
+.bc {width:7%;left:4vw;top:3.8vw;filter:brightness(0) invert(.94) sepia(.28)}
+.bad-title {top:45%;left:3.7vw;translate:0 -50%;font:400 min(11.3vw,17svh)/.76 "Archivo Black",sans-serif;letter-spacing:-.105em;rotate:-5deg;color:#ff6437}
+#badcatch .colophon {max-width:30%}
+/* Cadiv and Blackwell */
+#cadiv {background:#d2f450;color:#141813}
+#cadiv::before {content:"";position:absolute;inset:-12% -10%;background:repeating-linear-gradient(-31deg,transparent 0 49%,#f9f1d9 49% 50.2%,transparent 50.2% 53%,#f9f1d9 53% 54.2%,transparent 54.2% 100%)}
+.cadiv-type {font:400 38cqw/.86 "Archivo Black",sans-serif;letter-spacing:-.12em;left:-2%;top:-2%;transform:skew(-12deg)}
+.riders {top:11%;left:9%;width:min(80%,74svh);aspect-ratio:3/2;translate:calc(12% * var(--move,0)) calc(-8% * var(--move,0))}
+#cadiv .colophon {max-width:82%}
+#blackwell {background:#151716;color:#ff7740}
+.blackwell-type {top:9%;left:7%;font-size:18cqw;letter-spacing:-.086em;line-height:1;font-weight:700}
+.receiver {position:absolute;inset:37% -8% 36%;color:#e1d8c1;rotate:-5deg}
+.tuner {position:absolute;inset:18% 0 35%;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 1.667%);mask:linear-gradient(#000 0 45%,transparent 45%),repeating-linear-gradient(90deg,#000 0 .5%,transparent .5% 8.333%)}
+.scale {position:absolute;inset:72% 0 0;display:flex;justify-content:space-between;font:500 2cqw/1 monospace}
+.dial {position:absolute;background:#ff5b1c;top:0;bottom:0;width:4px;left:57%}
+#blackwell .colophon {color:#f5e8cf}
+/* The original two project prints */
+#grackle {background:#f6e5bd;color:#171412}
+.masthead {position:absolute;inset:-1.5% -1.375% auto;height:36%;background:#191715;mask:url("/art/grackle.svg") center/100% 100% no-repeat}
+.bird {left:-.5%;top:25%;width:118%;translate:calc(-13% * var(--move,0)) calc(-7% * var(--move,0))}
+#grackle .colophon {inset:40% 4% auto auto;max-width:25%;text-align:right;font-size:clamp(1rem,min(1.65vw,3svh),2.5rem)}
+#grackle .label,#lisq .label {justify-content:end;font-size:1.18em;letter-spacing:-.045em}
+#lisq {background:#14131b;color:#fffaf0}
+.lisq-type {position:absolute;inset:0;mask:url("/art/lisq.svg") -2.5vw -.89vh/78.125% 112.22% no-repeat;background:#6366f1}
+.lisq-bands {position:absolute;inset:-20% -6%;background:url("/art/themes.svg") center/100% 100% no-repeat,linear-gradient(#6366f1 50%,#7aa2f7 50%);translate:calc(var(--move,0) * 10%) calc(var(--move,0) * -22%)}
+#lisq .colophon {inset:4% 4% auto auto;text-align:right;max-width:22%;font-size:clamp(1rem,1.92vw,4svh);font-weight:700}
+/* Field notes and Plate Waco */
+#wynn-natural-museum {background:#2c382e;color:#f9eaca}
+.specimen {width:78%;aspect-ratio:1;top:-2%;right:-28%;rotate:calc(var(--move,0) * 38deg)}
+.museum-type {left:6%;top:13%;font:400 13.5cqw/.93 Georgia,serif;letter-spacing:-.08em}
+#plate-waco {background:#132e52;color:#fffbeb}
+.table {inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+#plate-waco::after {content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#061f3eee);z-index:0}
+#plate-waco .colophon {z-index:1}
+/* Smaller projects share a single changing print on wide screens. */
+.catalog {position:relative;padding:8vw 5vw;display:grid;grid-template-columns:1fr;gap:7vw;background:var(--paper)}
+.album {display:none}
+.index-title {font:400 clamp(2.6rem,5.1vw,7rem)/1 "Archivo Black",sans-serif;letter-spacing:-.085em;margin:0 0 1em}
+.index article {display:grid;grid-template-columns:min(32%,160px) 1fr;gap:5vw;align-items:center;padding:2rem 0;border-top:1px solid #b7b1a5}
+.index article h2 {font-size:clamp(1.5rem,3.05vw,4.5rem);line-height:1;letter-spacing:-.055em;margin:.28em 0;overflow-wrap:anywhere}
+.index p {font-size:clamp(1rem,1.47vw,2.4rem);letter-spacing:-.024em;line-height:1.26;text-wrap:pretty}
+.index .state {font-size:clamp(.83rem,1.1vw,1.45rem);letter-spacing:-.01em;color:#665f52}
+.mini,.sleeves {aspect-ratio:1;position:relative}
+@media screen and (min-width:800px) and (prefers-reduced-motion:no-preference) {
+  .has-motion .catalog {grid-template-columns:1fr 1fr}
+  .has-motion .mini {display:none}
+  .has-motion .album {display:grid;align-items:center;position:sticky;top:0;height:100svh}
+  .has-motion .index article {display:block;padding:3.2vw 0 3.7vw;scroll-margin-top:35svh}
+  .index article.current h2 {text-decoration:underline;text-decoration-color:#fa5222;text-decoration-thickness:.07em;text-underline-offset:.08em}
+  .sleeves {width:min(100%,80svh)}
+  .sleeves > div {position:absolute;inset:0;visibility:hidden}
+  .sleeves > div.current {visibility:visible}
+}
+@media(max-aspect-ratio:6/5), (max-width:800px) {
+  .poster .colophon {max-width:84%;bottom:6%;font-size:clamp(1rem,2.2vw,1.45rem)}
+  #badcatch .colophon {max-width:33%}
+  .bad-title {top:41%}
+  #grackle .colophon {inset:auto 4% 5% auto;max-width:39%;font-size:1rem}
+  #grackle .bird {width:105%;top:25%;left:-10%}
+  .riders {width:76%}
+  .receiver {inset-block:34% 40%}
+}
+@media(max-width:700px) {
+  .features > .poster:not(.game) {grid-column:1/-1}
+  .project-head {height:36vw}
+  .poster,#lisq,#grackle,#badcatch {height:clamp(420px,112vw,82svh)}
+  .poster .colophon {left:6%;max-width:88%;font-size:clamp(1rem,4.6vw,1.35rem)}
+  #badcatch {height:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+  .boat {position:relative;inset:auto;order:1;aspect-ratio:1}
+  #badcatch .colophon {position:relative;inset:auto;margin:1.1rem 6vw 1.9rem;max-width:26em}
+  .bc {width:14vw;left:auto;right:6vw;top:2rem}
+  .bad-title {position:relative!important;inset:auto;translate:none;rotate:-3deg;font-size:18vw;margin:2rem 5vw 0}
+  .cadiv-type {font-size:38vw}
+  .riders {width:80%;top:22%}
+  .bird {width:auto}
+  #grackle {height:clamp(580px,139vw,94svh)}
+  #grackle .masthead {top:5%;height:19%}
+  #grackle .bird {width:auto;height:63%;top:17%;left:-8%}
+  #grackle .colophon {inset:auto 6% 5% 6%;max-width:none;text-align:left;font-size:4.1vw}
+  #lisq .colophon {inset:6% 6% auto;text-align:left;font-size:4.6vw;max-width:none}
+  .lisq-type {mask-position:-2vw 100%;mask-size:106% 68%}
+  .lisq-bands {inset:8% -9% -15%}
+  .catalog {padding-block:4rem}
+  .index article {padding:1.35rem 0}
+  #grackle .label,#lisq .label {justify-content:start}
+}
+
+/* Cutout artwork. Each piece plays once per visit, then rests. */
+.riders img {position:absolute;width:100%;height:auto;inset:0}
+.waves {position:absolute;top:8%;left:57%;width:9%;aspect-ratio:1}
+.waves i {position:absolute;inset:0;border:4px solid #ff5b1c;border-radius:50%;opacity:0;translate:-50% -50%}
+.dial {box-shadow:0 0 18px #ff661d88}
+.fossil {width:100%;height:100%}
+.lens {
+  position:absolute;left:14%;top:38%;width:41%;aspect-ratio:1;
+  border-radius:50%;border:1.4cqw solid #1b1714;
+  background:linear-gradient(138deg,#fff8dc77 10%,transparent 52%),url(/art/projects/museum.webp) 29% 60% / 430%;
+  box-shadow:inset 0 0 0 .45cqw #dba65e,0 0 0 .3cqw #efce95,.5cqw 2cqw 3cqw #1718008c
+}
+.lens::after {content:"";position:absolute;left:88%;top:86%;height:19%;width:85%;border-radius:99px;background:linear-gradient(90deg,#dba65e 12%,#151311 12%);transform-origin:left;rotate:46deg}
+.museum-type {text-shadow:0 .01em .1em #1c160caf}
+.setting {inset:6% 0 auto;aspect-ratio:3/2;z-index:1}
+.setting svg {width:100%;height:100%;filter:drop-shadow(2px 4px 0 #142349)}
+.plate-type {
+  position:absolute;inset:5% 20%;border-radius:50%;background:#fff4d8;
+  box-shadow:0 .6cqw 1.5cqw #13152080,inset 0 0 0 1.1cqw #fff4d8,inset 0 0 0 1.6cqw #142349,inset 0 0 0 2cqw #fff4d8,inset 0 0 0 2.2cqw #142349;
+  text-align:center;color:#132e52;font:700 19cqw/.76 Georgia,serif;letter-spacing:-.095em;
+  rotate:-8deg;display:grid;align-content:center;padding-right:.055em
+}
+.plate-type span {display:block;font:400 14cqw/.95 Yellowtail,cursive;color:#c82f16;letter-spacing:-.04em}
+.game {height:auto;aspect-ratio:1}
+@media(max-width:700px){
+  .game {aspect-ratio:auto}
+  .game .colophon {position:static;max-width:100%;padding:1rem 9% 1.72rem;font-size:clamp(.92rem,3.6vw,1.15rem)}
+  .game .label {display:grid;font-size:.96em}
+  .setting {top:12%}
+  .specimen {top:6%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .has-motion .poster:not(.in-view) :is(.riders,.bird,.lens,.setting) {visibility:hidden}
+  .in-view .riders img {animation:race 1s steps(16) var(--wait) backwards}
+  .in-view .dial {animation:tune 1.16s steps(6) backwards}
+  .in-view .waves i {animation:broadcast .78s steps(9) var(--wait)}
+  .in-view .bird {animation:flight 1.14s steps(15) backwards}
+  .in-view .lisq-bands {animation:swirl 1.56s steps(11) backwards}
+  .in-view .fossil {animation:turn-shell 1s steps(12) backwards}
+  .in-view .lens {animation:examine 1.38s steps(9) backwards}
+  .in-view .plate-type {animation:dinner .8s steps(11) backwards}
+  .in-view .fork {animation:fork .65s .22s steps(9) backwards}
+  .in-view .knife {animation:knife .65s .4s steps(9) backwards}
+}
+@keyframes race {from {transform:translate(-52%,139%)} to {transform:translate(0)}}
+@keyframes tune {0% {left:10%} 44% {left:72%} 74% {left:50%} 100% {left:57%}}
+@keyframes broadcast {0% {opacity:1;scale:.1} 100% {opacity:0;scale:2}}
+@keyframes flight {from {transform:translate(88%,57%) rotate(-14deg)} to {transform:translate(0)}}
+@keyframes swirl {0% {transform:translateY(45%)} 68% {transform:translateY(-9%)} to {transform:translateY(0)}}
+@keyframes turn-shell {from {transform:translateX(70%) rotate(125deg)}}
+@keyframes examine {0%,32% {transform:translate(148%,66%)} 76% {transform:translate(1%,-41%);background-position:31% 38%} 100% {transform:translate(0)}}
+@keyframes dinner {from {transform:translateY(-140%) rotate(-56deg)}}
+@keyframes fork {from {transform:translateX(-108px)}}
+@keyframes knife {from {transform:translateX(106px)}}

@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#272d38"/>
-  <rect x="9" y="9" width="82" height="82" fill="none" stroke="#bd7965" stroke-width="2"/>
-  <text x="50" y="73" font-family="Georgia, serif" font-size="68" text-anchor="middle" fill="#fbfaf8">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#14121b">
+  <title>Robo House — Flying Eye</title>
+  <path fill="#ff491b" stroke="#14121b" stroke-width="2.6" stroke-linejoin="round"
+        d="M17 51C1 45 0 32 3 24C4 32 14 32 11 25C9 20 0 17 4 1.5C8 13 19 3 25 15C28 19 30 14 27 10Q22 5 24 1.5C29 6 45 0 50 15L51 24L27 55Z"/>
+  <path fill="#ffcf14" d="M17 44Q7 43 6 34Q20 39 15 23Q10 18 10 13Q17 13 22 20Q32 23 34 10Q42 11 46 21Z"/>
+  <circle cx="37" cy="37" r="26.6"/>
+  <circle cx="37" cy="37" r="23" fill="#fff2c9"/>
+  <path fill="#f04420" d="M14.2 34L22 37L25 35L30 43L24 39L21 41L14 38ZM21.6 20L26 25L28 22L33 28L28 26L27 30L18 24ZM32 59.5L34 53L32 50L40 46L36 51L38 54L36 60Z"/>
+  <g id="iris" transform="translate(44 33)">
+    <circle r="15.8"/>
+    <circle r="12.5" fill="#58dbed"/>
+    <circle r="9.3"/>
+    <path fill="#fff9e5" d="M-6 -14L-4 -9L2 -7L-4 -5L-6 1L-8 -5L-14 -7L-8 -9Z"/>
+    <circle fill="#fff9e5" cx="5" cy="4" r="2.4"/>
+  </g>
 </svg>

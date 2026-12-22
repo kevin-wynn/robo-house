@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import type { BlogPost } from "../lib/blog";
+
+interface Props {
+  data: BlogPost["data"];
+  cover?: boolean;
+}
+const { data: { art, artPortrait, artAlt, artFocus }, cover = false } = Astro.props;
+---
+<div class:list={["photograph", { "hero-photo":cover, fallback: !art }]} style={{"--focus": artFocus + "%"}}>
+  {art ? (
+    cover
+      ? <picture>
+          {artPortrait && <source media="(max-aspect-ratio: 1/1)" srcset={artPortrait.src} />}
+          <img src={art.src} width={art.width} height={art.height} alt={artAlt ?? ""} fetchpriority="high" />
+        </picture>
+      : <Image src={art} widths={[240, 480, 720, 1080]} sizes="(max-width: 660px) 35vw, 30vw"
+          alt="" loading="lazy" quality={80} />
+  ) : (
+    <img src="/art/typewriter.webp" width="1260" height="840" alt="" loading={cover ? "eager" : "lazy"}/>
+  )}
+</div>
+<style>
+  .photograph {overflow:clip;background:var(--ink);aspect-ratio:16/9}
+  .hero-photo {position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
+  picture {display:block;height:100%}
+  .photograph :global(img) {display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus) center}
+  .fallback {background:#ffbe26}
+  .fallback img {object-fit:contain;rotate:7deg}
+  .hero-photo.fallback img {object-position:right top}
+  .hero-photo::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,#090806b3,transparent 19%,transparent 36%,#090806b8),
+               linear-gradient(45deg,#0908067d,transparent 56%);
+  }
+  @media(max-width:660px) {
+    .photograph:not(.hero-photo) {aspect-ratio:5/4}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .photograph:not(.hero-photo) :global(img) {transition:transform .4s cubic-bezier(.17,.67,.3,1)}
+    :global(a:is(:hover,:focus-visible)) .photograph:not(.hero-photo) :global(img) {transform:scale(1.055)}
+    @supports (animation-timeline:view()) {
+      .hero-photo {view-timeline-name:--cover}
+      .hero-photo img {
+        animation:drift linear both;
+        animation-timeline:--cover;
+        animation-range:exit 0% exit 100%;
+        transform-origin:var(--focus) 0;
+      }
+      @keyframes drift {to {transform:translateY(15%) scale(1.08)}}
+    }
+  }
+</style>

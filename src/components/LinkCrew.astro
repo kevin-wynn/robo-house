@@ -1,0 +1,57 @@
+---
+import Burst from "./LinkBurst.astro";
+import Bolt from "./LinkBolt.astro";
+import Skater from "./LinkSkater.astro";
+import RayGun from "./LinkRayGun.astro";
+---
+<template id="link-crew">
+  <Burst />
+  <Bolt />
+  <Skater />
+  <RayGun />
+</template>
+
+<script>
+  // Deal one of each drawing before reusing one. Keep it for this visit.
+  const crew = document.querySelector<HTMLTemplateElement>("#link-crew")!;
+  const drawings = Array.from(crew.content.children);
+  let bag: Element[] = [];
+  let last: Element | undefined;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle("perform", entry.isIntersecting);
+  });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+    const external = /^https?:$/.test(link.protocol) && link.origin !== location.origin;
+    if (!external && !link.hasAttribute("data-crew")) continue;
+    // Only plain or formatted text. Skip logos, wrapped panels and post previews.
+    if (!link.textContent?.trim() || link.querySelector(":not(em, strong, b, i, u, s, code, mark, abbr, small, sub, sup)")) continue;
+    if (!bag.length) bag = [...drawings];
+    const options = bag.length === 1 ? bag : bag.filter(drawing => drawing !== last);
+    last = options[Math.floor(Math.random() * options.length)];
+    bag.splice(bag.indexOf(last), 1);
+    const pal = document.createElement("span");
+    pal.className = "link-pal";
+    pal.setAttribute("aria-hidden","true");
+    pal.append(last.cloneNode(true));
+    link.append(pal);
+    observer.observe(pal);
+  }
+</script>
+
+<style is:global>
+  .link-pal {
+    --size:clamp(23px,1.32em,36px);
+    display:inline-block;position:relative;flex:none;
+    width:var(--size);height:1em;vertical-align:middle;margin-inline-start:.26em;
+    pointer-events:none;
+  }
+  .link-pal svg {
+    position:absolute;top:50%;left:0;width:100%;height:var(--size);overflow:visible;pointer-events:auto;
+    translate:0 -56%;
+    filter:drop-shadow(1px 0 #fff2cf) drop-shadow(-1px 0 #fff2cf) drop-shadow(0 1px #fff2cf) drop-shadow(0 -1px #fff2cf);
+  }
+  .link-pal:not(.perform) * {animation-play-state:paused}
+  .journal .body .link-pal, li .link-pal {--size:1.08em;margin-inline-start:.18em}
+  .journal .body .link-pal svg {translate:0 -50%}
+  @media print { .link-pal {display:none} }
+</style>

@@ -1,0 +1,105 @@
+---
+import ArchiveArt from "./ArchiveArt.astro";
+import Backbar from "./Backbar.astro";
+import GamePrint from "./GamePrint.astro";
+import PrintFinish from "./PrintFinish.astro";
+import Dock from "./Dock.astro";
+import { features, archive } from "../lib/projects";
+import "../styles/prints.css";
+const entries = Object.entries(archive);
+const games = ["drowned-meridian","defense-of-the-ages"];
+const strips = [
+  "0 52%,19% 52%,19% 72%,21% 75%,37% 100%,0 100%",
+  "16% 29%,40% 29%,39% 50%,43% 56%,64% 86%,38% 101%,20% 76%,18% 73%,18% 55%,16% 53%",
+  "33% 6%,63% 6%,62% 38%,86% 67%,65% 87%,40% 57%,38% 53%,39% 33%,33% 32%",
+  "61% 0,100% 0,100% 66%,85% 70%,60% 41%",
+];
+---
+<section id="projects" aria-labelledby="projects-title">
+  <header class="project-head" data-print>
+    <h2 id="projects-title"><span class="visually-hidden">Projects</span></h2>
+  </header>
+  <div class="features">
+    {Object.entries(features).map(([id,{header,content,status,link}]) => (
+      <article id={id} class:list={["poster",{game:games.includes(id)}]} data-print aria-labelledby={id+"-title"}>
+        {id==="badcatch" && <>
+          <Dock />
+          <img class="bc" src="/art/projects/logo.svg" alt="" loading="lazy" />
+          <div aria-hidden="true" class="bad-title">Bad<br/>Catch</div>
+        </>}
+        {id==="backbar" && <Backbar/>}
+        {(id==="defense-of-the-ages" || id==="drowned-meridian") && <GamePrint id={id} />}
+        {id==="cadiv" && <>
+          <div aria-hidden="true" class="cadiv-type">cadiv</div>
+          <div class="riders" aria-hidden="true">
+            {strips.map((shape,i) => <img src="/art/projects/cadiv-pace.webp" alt="" loading="lazy"
+              style={{"clip-path":"polygon(" + shape + ")","--wait":i * 95 + "ms"}}/>)}
+          </div>
+        </>}
+        {id==="blackwell" && <>
+          <div class="receiver" aria-hidden="true">
+            <div class="tuner"></div>
+            <div class="scale">{Array.from({length:13},(_,i) => <span>{88+1.5*i}</span>)}</div>
+            <div class="dial"></div>
+            <div class="waves">{[0,1,2].map(i => <i style={{"--wait":i*120+590+"ms"}}></i>)}</div>
+          </div>
+          <div class="blackwell-type" aria-hidden="true">Blackwell</div>
+        </>}
+        {id==="grackle" && <>
+          <div class="masthead"></div>
+          <img class="bird" src="/art/flight.webp" alt="" loading="lazy"/>
+        </>}
+        {id==="lisq" && <div class="lisq-type"><div class="lisq-bands"></div></div>}
+        {id==="wynn-natural-museum" && <>
+          <div class="specimen" aria-hidden="true">
+            <img class="fossil" src="/art/projects/museum.webp" alt="" loading="lazy" />
+            <div class="lens"></div>
+          </div>
+          <div class="museum-type" aria-hidden="true">Wynn<br/><i>Natural</i><br/>Museum</div>
+        </>}
+        {id==="plate-waco" && <>
+          <img class="table" src="/art/projects/plates.webp" alt="" loading="lazy" />
+          <div class="setting" aria-hidden="true">
+            <svg viewBox="0 0 600 400" fill="currentColor">
+              <path class="fork" d="M40 60h6l3 79h6l3-79h6l3 79h6l3-79h6l5 99Q87 180 68 184L76 331a15 15 0 0 1-30 0l8-147Q34 180 34 159Z" />
+              <path class="knife" d="M558 61q-46 13-46 160l19 10-3 102a15 15 0 0 0 30 0Z"/>
+            </svg>
+            <div class="plate-type">Plate<span>Waco</span></div>
+          </div>
+        </>}
+        {["loggy","ashfront","wynn-publishers"].includes(id) && <PrintFinish id={id} />}
+        <div class="colophon">
+          <div class="label">
+            <h2 id={id+"-title"}>{link
+              ? <a class="site-link" href={link}>{header}</a>
+              : header}</h2>
+            {status && id!=="grackle" && id!=="lisq" && <span>{status}</span>}
+          </div>
+          <p>{content}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="catalog">
+    <aside class="album" aria-hidden="true">
+      <div class="sleeves">
+        {entries.map(([id])=><div data-cover><ArchiveArt id={id}/></div>)}
+      </div>
+    </aside>
+    <div class="index">
+      <h2 class="index-title">Other projects</h2>
+      {entries.map(([id,{header,content,status,link}])=>(
+        <article id={id} data-entry aria-labelledby={id+"-title"}>
+          <div class="mini"><ArchiveArt id={id} mini/></div>
+          <div>
+            {status && <span class="state">{status}</span>}
+            <h2 id={id+"-title"}>{link
+              ? <a class="site-link" href={link}>{header}</a>
+              : header}</h2>
+            <p>{content}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

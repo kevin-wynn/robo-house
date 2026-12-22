@@ -1,0 +1,102 @@
+---
+import { experience } from "../lib/experience";
+import Paragraphs from "./Paragraphs.astro";
+const pad = (n:number) => String(n).padStart(2,"0");
+---
+<section id="experience" aria-labelledby="experience-title" style={{"--distance": (experience.length - 1) * 70 + "svh"}}>
+  <div class="career">
+    <header>
+      <h2 id="experience-title">Experience</h2>
+      <a href="#projects" data-crew>Projects</a>
+    </header>
+    <div class="roles">
+      {experience.map(({id,company,title,dates,header,content,link,marks,color},i) => {
+        const Company = link ? "a" : "div";
+        return (
+          <article class:list={{reading:i===0}} data-job={id} style={{"--accent":color}}
+            aria-labelledby={`company-${id} job-${id}`}>
+            <div class="employer">
+              <Company class="company" href={link || undefined} id={`company-${id}`}>
+                {marks.map(mark => <img src={mark} alt="" />)}
+                <span class:list={{"visually-hidden":marks.length > 0 && id!=="starship"}}>{company}</span>
+              </Company>
+              <p class="job-title" id={`job-${id}`}><strong>{title}</strong></p>
+              <p class="dates">{dates}</p>
+            </div>
+            <div class="blurb reading-copy">
+              <h2>{header}</h2>
+              <Paragraphs text={content} />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <span class="count"><b>01</b> / {pad(experience.length)}</span>
+      {experience.map(() => <i></i>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  #experience {color:var(--ink);background:var(--paper)}
+  .career {padding:5svh 5vw 7svh; position:relative; border-top:1px solid #161512}
+  header {display:flex; justify-content:space-between; align-items:baseline; gap:1em}
+  header h2 {font:400 clamp(2rem,6.4vw,8rem)/1 "Archivo Black",sans-serif; letter-spacing:-.086em; margin-left:-.045em}
+  header a {white-space:nowrap}
+  article {display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:center;gap:7vw;padding:5vw 0;border-bottom:1px solid #ccc6b7;overflow-wrap:anywhere}
+  .company {display:flex;align-items:center;gap:1.15vw;letter-spacing:-.075em;font-size:clamp(2rem,4.65vw,6.5rem);font-weight:700;line-height:.98;color:var(--accent)}
+  .company img {width:auto;max-width:86%;height:auto;max-height:15svh;object-fit:contain}
+  a.company img {min-width:0;flex-shrink:1}
+  .company img[src$=".jpg"] {mix-blend-mode:multiply}
+  [data-job=augment] img:first-child {width:50%}
+  [data-job=augment] img:nth-child(2) {width:43%}
+  [data-job=starship] img {width:14%}
+  [data-job=cloudflare] img {width:63%}
+  [data-job=outboundengine] img,[data-job=fastsigns] img {width:90%}
+  .employer {max-width:36rem}
+  .job-title {
+    margin:clamp(1.4rem,4.5svh,3rem) 0 .38em;
+    font-size:clamp(1.25rem,1.85vw,2rem);line-height:1.15;
+    letter-spacing:-.04em;text-wrap:balance;
+  }
+  .job-title strong {font-weight:700}
+  .dates {font-size:clamp(1rem,1.22vw,1.25rem);line-height:1.35;letter-spacing:-.018em;color:#615b52}
+  .blurb h2 {font:400 clamp(1.65rem,2.65vw,3rem)/1.06 "Archivo Black",sans-serif;letter-spacing:-.055em;margin:0 0 .5em -.025em;text-wrap:balance}
+  .timeline {display:none}
+  @media (max-aspect-ratio:1/1), (max-width:620px) {
+    article {grid-template-columns:minmax(0,1fr);gap:clamp(1.75rem,5svh,3.5rem);padding-block:3rem}
+    header h2 {font-size:8.5vw}
+    .company {font-size:clamp(2rem,8.4vw,4rem);gap:3vw}
+    .company img {max-height:10svh}
+    .job-title {font-size:clamp(1.2rem,5vw,1.65rem);margin-top:1em}
+    .blurb h2 {font-size:clamp(1.5rem,6vw,2.2rem)}
+    header a {font-size:.93rem}
+  }
+  @media screen and (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:520px) and (min-width:340px) {
+    :global(.has-motion:not(.long-copy)) #experience {height:calc(100svh + var(--distance))}
+    :global(.has-motion:not(.long-copy)) .career {
+      position:sticky;top:0;height:100svh;padding-block:7svh;
+      display:grid;grid-template-rows:auto minmax(0,1fr) auto;row-gap:3svh;
+    }
+    :global(.has-motion:not(.long-copy)) .roles {display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);align-items:center}
+    :global(.has-motion:not(.long-copy)) article {
+      grid-area:1/1;padding:0;border:0;visibility:hidden;
+    }
+    :global(.has-motion:not(.long-copy)) #experience.compact .career {padding-block:4svh;row-gap:2svh}
+    #experience.compact article {row-gap:1.25rem}
+    #experience.compact .job-title {margin-top:.8em}
+    #experience.compact .company img {max-height:8svh}
+    #experience.compact .blurb {font-size:clamp(1.0625rem,1.42vw,1.3rem);line-height:1.36}
+    :global(.has-motion:not(.long-copy)) article:global(.reading) {
+      visibility:visible;animation:settle 165ms ease-out;
+    }
+    @keyframes settle {from {translate:0 .5rem} to {translate:0 0}}
+    :global(.has-motion:not(.long-copy)) .timeline {display:flex;align-items:center;gap:.42vw}
+    .count {margin-right:3vw;color:#6c675a;font-size:clamp(1rem,1.6vw,1.8rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    .count b {color:var(--ink)}
+    .timeline i {background:#d2cabd;flex:1;height:4px}
+    .timeline i:global(.past) {background:#171614}
+    .timeline i:global(.now) {background:#fa4923}
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import { email } from "../lib/projects";
+import Postage from "./Postage.astro";
+import "../styles/postcard.css";
+---
+<footer id="contact" aria-labelledby="postcard-title">
+  <div class="postcard">
+    <div class="airmail">
+      <div class="sun"></div>
+      <h2 id="postcard-title">
+        <span class="visually-hidden">Drop me a line.</span>
+        <svg viewBox="0 0 680 340" fill="currentColor" aria-hidden="true">
+          <text x="-3" y="142" font-size="195" textLength="678" lengthAdjust="spacingAndGlyphs">drop me</text>
+          <text x="0" y="326" font-size="202" textLength="643" lengthAdjust="spacingAndGlyphs">a line.</text>
+        </svg>
+      </h2>
+      <svg class="flight" viewBox="0 0 680 240" fill="currentColor" aria-hidden="true">
+        <path d="M584 36q4 32 31 34-28 4-31 35-4-31-32-35 28-2 32-34M628 10q3 18 18 20-16 3-18 21-2-18-18-21 16-2 18-20M392 148q3 22 21 24-18 3-21 25-3-22-20-25 17-2 20-24"/>
+        <path class="trails" d="M0 176 210 143 0 189ZM0 207 146 177 0 216ZM0 225 90 206 0 231Z"/>
+      </svg>
+    </div>
+    <div class="courier" aria-hidden="true">
+      <img src="/art/postbird.webp" width="1536" height="1024" alt="" loading="lazy" />
+    </div>
+    <div class="stationery">
+      <div class="addressee">
+        <div>
+          <div class="recipient"><span>To</span> Kevin Wynn</div>
+          <a href={`mailto:${email}`}>{email}</a>
+        </div>
+        <div class="postage-box"><Postage /></div>
+      </div>
+      <div class="write">
+        <form action="/api/postcard" method="post" hidden>
+          <label>Your name<input name="name" autocomplete="name" required maxlength="80" /></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label class="note">Message<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+          <input type="text" name="website" class="visually-hidden" tabindex="-1" aria-hidden="true" autocomplete="off" />
+          <div class="dispatch">
+            <button type="submit">
+              <span>Send postcard</span>
+              <svg viewBox="0 0 54 32" width="47" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 5H52L45 27H12Z" fill="#fff2ce" />
+                <path d="m19 5 13 13L52 5M5 9H12M0 16H10M3 23H8"/>
+              </svg>
+            </button>
+            <p role="status"></p>
+          </div>
+        </form>
+        <noscript><a href={`mailto:${email}`}>Email Kevin</a></noscript>
+        <div class="receipt" tabindex="-1" hidden>
+          <h3>{import.meta.env.DEV ? "Test complete" : "On its way!"}</h3>
+          <p>{import.meta.env.DEV ? "No email was sent from localhost." : "Thanks for writing to me."}</p>
+          <button type="button">Write another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Footer">
+    <a class="wordmark" href="#top" aria-label="Robo House home">robo house</a>
+    <a href="/blog/">Blog</a>
+    <a href="/resume/">Resume</a>
+    <a href="#top">Back to top</a>
+  </nav>
+</footer>
+
+<script>
+  const footer = document.querySelector<HTMLElement>("#contact")!;
+  const form = footer.querySelector("form")!;
+  const button = form.querySelector("button")!;
+  const label = button.querySelector("span")!;
+  const status = form.querySelector('[role="status"]')!;
+  const receipt = footer.querySelector<HTMLElement>(".receipt")!;
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]");
+  form.hidden = false;
+  for (const field of fields) {
+    field.addEventListener("input", () => field.setCustomValidity(""));
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    for (const field of fields) {
+      if (!field.value.trim()) {
+        field.setCustomValidity("Please fill in this field.");
+        field.reportValidity();
+        return;
+      }
+    }
+    const data = Object.fromEntries(new FormData(form));
+    button.disabled = true;
+    fields.forEach(field => field.readOnly = true);
+    label.textContent = "Sending…";
+    status.textContent = "";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        if (response.status === 429) status.textContent = "Give it a minute, then try again.";
+        if (response.status === 400) status.textContent = "Check your email address and message.";
+        throw new Error();
+      }
+      const result = await response.json();
+      if (result.sent !== true && !(import.meta.env.DEV && result.preview === true)) throw new Error();
+      footer.setAttribute("data-sent", "");
+      form.inert = true;
+      receipt.hidden = false;
+      receipt.focus({preventScroll:true});
+      form.reset();
+    } catch {
+      status.textContent ||= "Couldn’t confirm delivery. Try again or email me directly.";
+    } finally {
+      fields.forEach(field => field.readOnly = false);
+      button.disabled = false;
+      label.textContent = "Send postcard";
+    }
+  });
+  receipt.querySelector("button")!.addEventListener("click", () => {
+    receipt.hidden = true;
+    footer.removeAttribute("data-sent");
+    form.inert = false;
+    status.textContent = "";
+    fields[0].focus({preventScroll:true});
+  });
+</script>

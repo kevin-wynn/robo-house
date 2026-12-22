@@ -1,0 +1,15 @@
+name = "robo-house-postcard"
+main = "index.mjs"
+compatibility_date = "2026-02-10"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "robo-house.com/api/postcard", zone_name = "robo-house.com" }]
+
+[[send_email]]
+name = "MAIL"
+destination_address = "kevin@robo-house.com"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "786241"
+simple = { limit = 3, period = 60 }

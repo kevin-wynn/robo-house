@@ -1,0 +1,11 @@
+---
+import Journal from "../../layouts/Journal.astro";
+import BlogPrint from "../../components/BlogPrint.astro";
+import Blogroll from "../../components/Blogroll.astro";
+import { getPosts } from "../../lib/blog";
+const posts = await getPosts();
+---
+<Journal title="Kevin Wynn’s blog" description="Stuff I’m starting, stuff I’m shutting down, and the ongoing argument I’m having with myself about AI.">
+  <BlogPrint/>
+  <Blogroll {posts}/>
+</Journal>

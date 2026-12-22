@@ -1,0 +1,102 @@
+---
+import copy from "../content/hobbies.json";
+import Paragraphs from "./Paragraphs.astro";
+
+const scenes = [
+  ["woodworking", "A hand plane peeling a long ribbon of wood", "#ffd270", "#241e1c", "#f15426", 6.35],
+  ["collecting", "A fossil, a stamp, a marble, and a key with a motel tag", "#513553", "#fff1cc", "#c095fb", 6],
+  ["sailing", "A sailboat heeling into a breaking wave", "#bbe6e5", "#142e42", "#f3532b", 11.5],
+  ["radios", "A radio transceiver with a coiled microphone cord", "#d94b2c", "#161419", "#ffb68e", 11.5],
+  ["music", "A vinyl record spinning on a turntable", "#202020", "#fff0c5", "#f79aba", 13],
+  ["photography", "A camera and a curling strip of film", "#f1b6bd", "#171427", "#535bc5", 6.7],
+] as const;
+---
+<section id="hobbies" aria-label="Hobbies" style={{"--travel": (scenes.length - 1)*42 + "svh"}}>
+  <div class="hobby-stage">
+    {scenes.map(([id, alt, bg, ink, accent, size],i) => (
+      <article data-hobby={id} class:list={{selected:i===0}} style={{"--bg":bg,"--ink-color":ink,"--spot":accent,"--size":size}}>
+        <div class="details">
+          <div class="intro" aria-hidden="true">
+            <span>Hobbies</span>
+            <span>{String(i+1).padStart(2,"0")} / 0{scenes.length}</span>
+          </div>
+          <div class="copy reading-copy">
+            <h2>{copy[id].header}</h2>
+            <Paragraphs text={copy[id].content} />
+            {copy[id].gallery && (
+              <aside class="gallery">
+                <svg viewBox="0 0 42 36" width="42" height="36" aria-hidden="true" fill="currentColor">
+                  <path d="M0 9 26 0l1 3L4 11l7 22-3 1z"/>
+                  <g transform="rotate(7 25 19)">
+                    <path fill-rule="evenodd" d="M10 5h30v29H10zM13 8v18h24V8z"/>
+                    <circle cx="30" cy="14" r="3"/>
+                    <path d="m13 24 8-10 7 9 4-4 5 6v2H13z"/>
+                  </g>
+                </svg>
+                <p><strong>Gallery coming soon.</strong> {copy[id].gallery}</p>
+              </aside>
+            )}
+          </div>
+          <div class="steps" aria-hidden="true">
+            {scenes.map((_,j)=><i class:list={{here:i===j}}></i>)}
+          </div>
+        </div>
+        <div class="art">
+          <img src={`/art/hobbies/${id}.webp`} width="1050" height="1050" loading="lazy" alt={alt}/>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  #hobbies {position:relative}
+  article {
+    position:relative;isolation:isolate;display:grid;align-items:center;grid-template-columns:52% 48%;overflow:clip;
+    background:var(--bg);color:var(--ink-color);min-height:60svh
+  }
+  .details {align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:2.6rem;padding:6svh 2vw 7svh 5vw}
+  .intro {display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(1.2rem,2.1vw,3rem);font-weight:700;letter-spacing:-.05em}
+  .intro span+span {font-size:.7em;font-variant-numeric:tabular-nums}
+  h2 {font:400 min(calc(var(--size) * .94vw),18svh)/.96 "Archivo Black",sans-serif;letter-spacing:-.085em;margin-left:-.045em;text-wrap:balance}
+  .copy :global(p) {max-width:48ch}
+  .gallery {display:flex;align-items:center;gap:.8em;margin-top:clamp(1rem,3svh,2.4rem);font-size:clamp(.95rem,1.2vw,1.25rem);line-height:1.25}
+  .gallery svg {flex:none;width:2.3em;height:auto;rotate:-7deg}
+  .gallery strong {display:block;font-size:1.06em;letter-spacing:-.04em}
+  h2 {margin-bottom:clamp(1rem,3svh,2rem)}
+  .steps {display:flex;gap:.55vw}
+  i {height:5px;flex:1;background:currentColor;opacity:.2}
+  .here {opacity:1}
+  .art {position:relative;isolation:isolate;display:grid;place-items:center;padding:6svh 4vw 6svh 0}
+  .art::before,.art::after {content:"";position:absolute;z-index:-1;inset:-60% -55% -65% 10%;background:var(--spot);transform:rotate(13deg)}
+  .art::after {background:radial-gradient(currentColor 1.3px,transparent 1.5px) 0 0/6px 6px;opacity:.35;mask:linear-gradient(to right,#000,transparent 65%)}
+  img {width:min(100%,80svh);height:auto;rotate:-6deg}
+  [data-hobby=collecting] img,[data-hobby=photography] img {rotate:7deg}
+  [data-hobby=sailing] img {rotate:0deg}
+  @media(max-aspect-ratio:1/1), (max-width:680px) {
+    article {grid-template-columns:100%;grid-template-rows:auto auto;align-content:center;gap:4svh;padding:5svh 0}
+    .details {display:contents}
+    .intro {position:absolute;inset:4svh 6vw auto;z-index:1}
+    .copy {grid-row:2;padding:0 6vw}
+    h2 {font-size:min(calc(var(--size) * 1.84vw),10svh)}
+    h2 {margin-bottom:.9rem}
+    .art {grid-row:1;padding:4svh 0 0}
+    .art::before,.art::after {inset:-95% -20% 22% -20%;transform:rotate(-8deg)}
+    .art::after {mask:linear-gradient(to top,#000,transparent 58%)}
+    img {width:min(72vw,38svh)}
+    .steps {position:absolute;inset:auto 6vw 5svh;gap:1vw}
+    article {padding:7svh 0 11svh}
+    article.compact {gap:2svh}
+    article.compact img {width:min(56vw,26svh)}
+  }
+  @media screen and (min-height:520px) and (prefers-reduced-motion:no-preference) {
+    :global(.has-motion) #hobbies:not(.flow) {height:calc(100svh + var(--travel))}
+    :global(.has-motion) #hobbies:not(.flow) .hobby-stage {position:sticky;top:0;height:100svh}
+    :global(.has-motion) #hobbies:not(.flow) article {
+      position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none
+    }
+    :global(.has-motion) #hobbies:not(.flow) article.selected {opacity:1;pointer-events:auto}
+    :global(.has-motion) #hobbies:not(.flow) article.selected img {animation:paste .42s steps(6)}
+    @keyframes paste {from {transform:translate(10%,7%) rotate(10deg)} 66% {transform:translate(-2%,0) rotate(-2deg)}}
+  }
+</style>

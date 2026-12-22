@@ -1,0 +1,94 @@
+---
+import { Content, frontmatter } from "../content/about.md";
+const cuts = [
+  {top: -8, bottom: 15, offset: -18, bias: 0},
+  {top: 15, bottom: 25, offset: 32, bias: 1.8},
+  {top: 25, bottom: 40, offset: -22, bias: 0},
+  {top: 40, bottom: 50, offset: 28, bias: -2.5},
+  {top: 50, bottom: 75, offset: -19, bias: 0},
+  {top: 75, bottom: 87, offset: 33, bias: 3},
+  {top: 87, bottom: 109, offset: -24, bias: 0},
+];
+---
+<section id="about" aria-labelledby="about-title">
+  <div class="portrait" role="img" aria-label="A screen print of Kevin in sunglasses and a red jacket">
+    <div class="sun"></div>
+    <div class="half-tone"></div>
+    <div class="paper"></div>
+    <div class="cutout">
+      {cuts.map(({top,bottom,offset,bias}) =>
+        <div class="slice" style={{
+          'clip-path': `polygon(0 ${top + 5}%, 100% ${top - 3}%, 100% ${bottom - 2.8}%, 0 ${bottom + 5.2}%)`,
+          '--bias': bias + '%', '--offset': offset + '%',
+        }}></div>
+      )}
+    </div>
+    <div class="strips"></div>
+  </div>
+  <div class="biography">
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="/blog/">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="words reading-copy">
+      <h2 id="about-title">{frontmatter.header}</h2>
+      <Content />
+    </div>
+    <a class="resume" href="/resume/" data-crew>Resume</a>
+  </div>
+</section>
+
+<style>
+  #about {
+    display:grid; grid-template-columns:52% minmax(0,1fr); min-height:100svh;
+    color:var(--ink); background:var(--paper);
+  }
+  .portrait,.biography {translate:0 var(--lift,0px)}
+  .portrait {
+    position:sticky; top:0; height:100svh; overflow:hidden; isolation:isolate;
+    background:#a1c9c4 url("/art/primer.webp") center / cover;
+  }
+  .sun {
+    position:absolute; left:-7%; top:6%; width:84%; aspect-ratio:1;
+    background:#f74a20; border-radius:50%; mix-blend-mode:multiply;
+    translate:calc(12% * var(--drift,0)) calc(-18% * var(--drift,0));
+  }
+  .paper {
+    position:absolute; inset:0;
+    clip-path:polygon(0 72%,100% 39%,100% 100%,0 100%);
+    background:#123ec2 url("/art/dawn.webp") center / cover;
+    translate:0 calc(10% * var(--drift,0));
+  }
+  .half-tone {
+    position:absolute; top:10%; right:6%; width:30%; height:54%;
+    background:radial-gradient(circle, #141315 1.5px, transparent 1.8px) 0 0/7px 7px;
+    rotate:12deg; mix-blend-mode:multiply;
+  }
+  .cutout {position:absolute; left:46%; bottom:-9%; height:100%; aspect-ratio:1122/1402; translate:-50% 0}
+  .slice {
+    position:absolute; inset:0;
+    background:url("/art/portrait.webp") center / contain no-repeat;
+    translate:calc(var(--bias) + var(--drift,0) * var(--offset)) 0;
+  }
+  .strips {
+    position:absolute; bottom:12%; left:-9%; width:55%; height:12%;
+    rotate:-12deg; background:linear-gradient(#f5f0e1 0 18%, transparent 18% 35%, #f5f0e1 35% 53%, transparent 53% 70%, #f5f0e1 70% 88%, transparent 88%);
+    translate:calc(40% * var(--drift,0)) 0;
+  }
+  .biography { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(2rem,5svh,3rem); padding:clamp(2rem,6svh,5rem) 5vw; }
+  .biography nav {display:flex;flex-wrap:wrap;gap:.65em 1.35em}
+  .words h2 {font:400 min(7.8vw,13svh)/.98 "Archivo Black",sans-serif; letter-spacing:-.085em; margin-left:-.04em; margin-bottom:.36em}
+  .words :global(p:first-of-type > strong:first-child) {display:block;font-size:1.18em;line-height:1.18;letter-spacing:-.038em;margin-bottom:.65em}
+  .resume {align-self:flex-start}
+  @media (max-aspect-ratio:1/1), (max-width:660px) {
+    #about {grid-template-columns:1fr}
+    .portrait {position:relative;height:min(53svh,110vw)}
+    .biography {padding:1.6rem 6vw 2.6rem;gap:2.2rem}
+    .words h2 {font-size:clamp(3.5rem,15vw,6rem)}
+    .biography nav {gap:.8em 1em}
+    .biography nav a {font-size:clamp(.84rem,3.65vw,1rem)}
+  }
+</style>

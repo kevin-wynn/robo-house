@@ -1,0 +1,59 @@
+---
+import { postDate, type BlogPost } from "../lib/blog";
+import BlogArt from "./BlogArt.astro";
+
+interface Props { posts: BlogPost[]; home?: boolean }
+const { posts, home = false } = Astro.props;
+---
+<div class:list={["roll", home ? "home" : "archive"]}>
+  {home && (
+    <div class="heading">
+      <span>Latest posts</span>
+      <a href="/blog/" data-crew>All posts</a>
+    </div>
+  )}
+  <div class="posts">
+    {posts.map(({ id, data }) => (
+      <article>
+        <a href={`/blog/${id}/`}>
+          <BlogArt {data}/>
+          <div class="copy">
+            <div class="date">
+              <time datetime={data.date.toISOString().slice(0,10)}>{postDate(data.date)}</time>
+              {data.draft && <span>Draft</span>}
+            </div>
+            <h2>{data.title}</h2>
+            {!home && <p>{data.description}</p>}
+          </div>
+        </a>
+      </article>
+    ))}
+    {!posts.length && <p class="empty">Nothing in print yet.</p>}
+  </div>
+</div>
+<style>
+  .roll {padding:1.2vw 5vw 4vw}
+  .heading {display:flex;align-items:baseline;justify-content:space-between;padding:1.1rem 0 1.45rem;font-weight:700;letter-spacing:-.05em;font-size:clamp(1.35rem,2.2vw,2.6rem)}
+  .heading a {font-size:clamp(1rem,1.4vw,1.5rem);letter-spacing:-.04em;text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:.16em}
+  .home .posts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+  article a {display:grid;align-items:center}
+  .home article a {gap:1.1rem}
+  .archive article + article {border-top:1px solid #b6b1a4}
+  .archive article a {grid-template-columns:32% minmax(0,1fr);gap:4.2vw;padding:clamp(2rem,3.8vw,5rem) 0}
+  article a:hover {text-decoration:none}
+  .date {font-weight:600;letter-spacing:-.03em;font-size:clamp(.9rem,1.18vw,1.4rem)}
+  .date span {color:#a42c0e;margin-left:.75em}
+  h2 {margin:.18em 0;font-size:clamp(1.95rem,4.15vw,6.5rem);line-height:1;letter-spacing:-.06em;overflow-wrap:anywhere;text-wrap:balance}
+  .home h2 {font-size:clamp(1.6rem,2.95vw,4rem)}
+  a:is(:hover,:focus-visible) h2 {text-decoration:underline;text-decoration-color:#ff4b21;text-decoration-thickness:.065em;text-underline-offset:.105em}
+  p {font-size:clamp(1.1rem,1.86vw,2.4rem);line-height:1.2;letter-spacing:-.035em}
+  .empty {padding:5vw 0}
+  @media(max-width:660px) {
+    .home .posts {display:block}
+    .heading {padding-bottom:.25rem}
+    .home article + article {border-top:1px solid #b6b1a4}
+    .roll article a {grid-template-columns:34% minmax(0,1fr);gap:4vw;padding:1.4rem 0}
+    .roll h2 {font-size:clamp(1.4rem,6vw,2.4rem);margin:.26em 0}
+    p {font-size:1rem}
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+interface Props { id: "defense-of-the-ages" | "drowned-meridian" }
+const { id } = Astro.props;
+---
+
+<div class="game-print">
+  {id === "defense-of-the-ages" ? (
+    <>
+      <svg viewBox="0 0 640 640" aria-hidden="true">
+        <defs>
+          <path id="era-tear" d="M461 -20 414 123 418 127 385 187 389 201 349 279 351 288 327 321 332 324 288 400 292 397 251 472 256 471 232 504 235 517 180 660H1030V-20Z"/>
+          <clipPath id="era-window"><use href="#era-tear"/></clipPath>
+          <path id="tank" d="M678 631 715 536 738 535 741 524 779 525 796 478 808 480 791 525 811 480 823 483 806 525 816 526 820 544 858 551 858 566 824 668 820 690 787 686 785 674 708 663 705 672 679 666Z"/>
+          <clipPath id="tank-cut"><use href="#tank"/></clipPath>
+          <linearGradient id="era-shade" x2="0" y2="1">
+            <stop stop-color="#181006" stop-opacity=".94"/>
+            <stop offset=".42" stop-color="#181006" stop-opacity=".08"/>
+            <stop offset=".55" stop-color="#181006" stop-opacity=".1"/>
+            <stop offset=".82" stop-color="#181006" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#181006"/>
+          </linearGradient>
+        </defs>
+        <image href="/art/projects/first-tower.webp" width="1138" height="640" x="-146"/>
+        <g class="era">
+          <use href="#era-tear" stroke="#ffe8bb" stroke-width="15" fill="#ffe8bb"/>
+          <g clip-path="url(#era-window)">
+            <image href="/art/projects/future.webp" width="1138" height="640" x="-447"/>
+          </g>
+        </g>
+        <rect width="640" height="640" fill="url(#era-shade)"/>
+        <!-- The moving scraps use the original screenshots at their native coordinates. -->
+        <g class="tank">
+          <g transform="translate(491 367) rotate(-47) scale(1.16) translate(-768 -584)">
+            <use href="#tank" stroke="#ffe8bb" stroke-width="10" stroke-linejoin="round"/>
+            <g clip-path="url(#tank-cut)">
+              <image href="/art/projects/future.webp" width="1920" height="1080"/>
+            </g>
+            <g class="flash">
+              <path fill="#ff5325" d="M810 484 763 436 812 451 783 368 836 426 873 330 862 423 918 414 857 452 877 482Z"/>
+              <path fill="#fff1a5" d="M811 473 796 453 823 462 818 429 838 449 859 394 848 451 865 449 843 472Z"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="ages" aria-hidden="true">Defense<br/><i>of the</i> Ages</div>
+    </>
+  ) : (
+    <>
+      <svg viewBox="0 0 640 640" aria-hidden="true">
+        <defs>
+          <path id="knight" d="M660 515 667 505 688 501 693 495 704 496 707 488 708 475 713 469 725 469 732 476 733 495 744 496 752 503 754 519 769 458 772 458 759 528 766 531 756 538 755 551 749 556 745 553 757 628 738 632 736 642 723 645 717 636 707 644 699 642 697 633 684 630 691 577 672 572 663 546Z"/>
+          <clipPath id="knight-cut"><use href="#knight"/></clipPath>
+          <linearGradient id="cliff-shade" x2="0" y2="1">
+            <stop offset=".16" stop-color="#10202b"/>
+            <stop offset=".43" stop-color="#10202b" stop-opacity=".15"/>
+            <stop offset=".59" stop-color="#10202b" stop-opacity=".25"/>
+            <stop offset=".71" stop-color="#10202b"/>
+          </linearGradient>
+        </defs>
+        <image href="/art/projects/beacon.webp" x="-595" y="-126" width="1800" height="1012.5"/>
+        <rect width="640" height="640" fill="url(#cliff-shade)"/>
+        <g class="knight">
+          <g transform="translate(489 392) scale(1.73) translate(-720 -548)">
+            <use href="#knight" stroke="#ffebc6" stroke-width="6" stroke-linejoin="round"/>
+            <g clip-path="url(#knight-cut)">
+              <image href="/art/projects/beacon.webp" width="1440" height="810"/>
+            </g>
+          </g>
+          <g transform="translate(577 236)">
+            <path class="glint" d="M0 -66 7 -8 51 0 7 7 0 66 -7 7 -51 0 -7 -8Z" fill="#ffefba"/>
+          </g>
+        </g>
+      </svg>
+      <div class="cliffs" aria-hidden="true"><span>The</span> Drowned<br/><i>Meridian</i></div>
+    </>
+  )}
+</div>
+
+<style>
+  :global(#defense-of-the-ages) {background:#181006;color:#ffe8bb}
+  :global(#drowned-meridian) {background:#10202b;color:#ffebc6}
+  .game-print {position:relative;width:100%;aspect-ratio:1;overflow:hidden}
+  svg {display:block;width:100%;height:100%}
+  .ages,.cliffs {
+    position:absolute;left:6%;top:7%;white-space:nowrap;
+    font:700 15.75cqw/.82 Georgia,serif;letter-spacing:-.076em;
+    text-shadow:0 .02em .08em #10100fcc;
+  }
+  .ages {
+    font:400 14cqw/.87 "Archivo Black",sans-serif;
+    letter-spacing:-.082em;text-transform:uppercase;rotate:-4deg;
+  }
+  .ages i {text-transform:lowercase;font:italic 700 .77em/1 Georgia,serif}
+  .cliffs span {font-size:.56em;letter-spacing:-.065em}
+  .cliffs i {font-size:1.13em}
+  .flash {opacity:0}
+  .glint {transform:scale(.46)}
+  @media (min-width:701px) {
+    :global(#defense-of-the-ages .colophon),:global(#drowned-meridian .colophon) {
+      left:6%;bottom:6%;max-width:55%;color:#fff7e9;font-size:clamp(1rem,3.3cqw,2.4rem);
+    }
+    :global(#defense-of-the-ages .colophon) {max-width:64%}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(.poster.in-view) .era {animation:tear .83s steps(11) both}
+    :global(.poster.in-view) .tank {animation:charge .85s steps(11) .39s both}
+    :global(.poster.in-view) .flash {animation:fire .34s steps(5) 1.04s}
+    :global(.poster.in-view) .knight {animation:advance .93s steps(12) both}
+    :global(.poster.in-view) .glint {animation:shine .66s steps(8) .89s both}
+  }
+  @keyframes tear {
+    from {translate:485px 0}
+    74% {translate:-26px 0}
+    to {translate:0 0}
+  }
+  @keyframes charge {
+    from {translate:330px 148px}
+    72%,78% {translate:0 0}
+    85% {translate:11px 16px}
+    to {translate:0 0}
+  }
+  @keyframes fire {
+    0%,100% {opacity:0}
+    15%,55% {opacity:1}
+  }
+  @keyframes advance {
+    from {translate:73px 402px}
+    62% {translate:9px 34px}
+    78% {translate:0 -6px}
+    to {translate:0 0}
+  }
+  @keyframes shine {
+    from {transform:rotate(-28deg) scale(0)}
+    40% {transform:rotate(5deg) scale(1.14)}
+    to {transform:rotate(0) scale(.46)}
+  }
+</style>
