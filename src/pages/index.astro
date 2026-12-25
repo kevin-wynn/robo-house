@@ -65,6 +65,8 @@ const profile = {
     <LinkCrew />
     <script>
       import { play } from "../lib/choreography";
+      import { trackHomeClicks } from "../lib/metrics.js";
+      trackHomeClicks();
       const stop = play();
       if (import.meta.hot) import.meta.hot.dispose(stop);
     </script>
