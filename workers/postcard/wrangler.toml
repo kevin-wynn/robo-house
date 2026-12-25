@@ -7,7 +7,7 @@ routes = [{ pattern = "robo-house.com/api/postcard", zone_name = "robo-house.com
 
 [[send_email]]
 name = "MAIL"
-destination_address = "kevin@robo-house.com"
+destination_address = "kevin@badcatch.com"
 
 [[ratelimits]]
 name = "LIMIT"

@@ -1,5 +1,5 @@
 // @ts-check
-const inbox = "kevin@robo-house.com";
+const inbox = "kevin@badcatch.com";
 const address = /^[a-z0-9.!#$%&'*+/=?^_{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
 
 /** @param {Request} request */

@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { experimental_readRawConfig } from "wrangler";
 import worker from "./index.mjs";
 
 const site = "https://robo-house.com";
@@ -33,12 +35,18 @@ async function submit({
   return { response, mail };
 }
 
+test("Cloudflare restricts the mail binding to Kevin’s Bad Catch inbox", () => {
+  const config = fileURLToPath(new URL("./wrangler.toml", import.meta.url));
+  const { rawConfig } = experimental_readRawConfig({ config });
+  assert.deepEqual(rawConfig.send_email, [{ name: "MAIL", destination_address: "kevin@badcatch.com" }]);
+});
+
 test("sends one postcard to Kevin with the visitor as Reply-To", async () => {
   const { response, mail } = await submit();
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { sent: true });
   assert.equal(mail.length, 1);
-  assert.equal(mail[0].to, "kevin@robo-house.com");
+  assert.equal(mail[0].to, "kevin@badcatch.com");
   assert.equal(mail[0].from, "postcard@post.robo-house.com");
   assert.equal(mail[0].replyTo, note.email);
   assert.ok(mail[0].text.includes(note.name));
