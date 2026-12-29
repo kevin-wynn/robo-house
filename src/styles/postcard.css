@@ -113,6 +113,8 @@
   display:flex;align-items:center;gap:3vw;padding:clamp(1.45rem,2.45vw,4rem) 5vw;
   color:var(--paper);
 }
+#contact nav small {font-size:clamp(.85rem,1.1vw,1.12rem);white-space:nowrap}
+#contact nav small a {text-decoration:underline;text-underline-offset:.2em}
 #contact .wordmark {margin-right:auto;font:400 clamp(1.5rem,3.2vw,5rem)/1 "Archivo Black",sans-serif;letter-spacing:-.115em}
 #contact .wordmark:hover {text-decoration:none;color:var(--scarlet)}
 @media(max-width:820px) {
